@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         screeps-chinese-pack
 // @namespace    https://github.com/zkl2333/screeps-chinese-pack
-// @version      1.9.2
+// @version      1.9.3
 // @description  用于汉化 screeps.com 网站的油猴脚本
 // @author       zkl2333
 // @homepageURL  https://github.com/zkl2333/screeps-chinese-pack
@@ -705,6 +705,7 @@
             { 'en-US': 'Inventory', 'zh-CN': '库存', 'reuse': true },
             { 'en-US': 'Switch to', 'zh-CN': '切换至', 'reuse': true },
             { 'en-US': 'Season world', 'zh-CN': '赛季世界', 'reuse': true },
+            { 'en-US': 'Switch to Season world', 'zh-CN': '切换至赛季世界', 'reuse': true },
             { 'en-US': 'Arena', 'zh-CN': '竞技场', 'reuse': true },
             { 'en-US': 'Documentation', 'zh-CN': '文档', 'reuse': true },
             { 'en-US': 'Training', 'zh-CN': '练习', 'reuse': true },
@@ -715,6 +716,10 @@
             { 'en-US': 'Messages', 'zh-CN': '消息', 'reuse': true },
             { 'en-US': 'Chat', 'zh-CN': '聊天', 'reuse': true },
             { 'en-US': 'News', 'zh-CN': '新闻', 'reuse': true },
+            { 'en-US': 'Discord', 'zh-CN': 'Discord', 'reuse': true },
+            { 'en-US': 'Reddit', 'zh-CN': 'Reddit', 'reuse': true },
+            { 'en-US': 'Facebook', 'zh-CN': 'Facebook', 'reuse': true },
+            { 'en-US': 'Other resources', 'zh-CN': '其他资源', 'reuse': true },
             { 'en-US': 'Report a problem', 'zh-CN': '问题上报', 'reuse': true },
             { 'en-US': 'Blog', 'zh-CN': '博客', 'reuse': true },
             { 'en-US': 'Forum', 'zh-CN': '论坛', 'reuse': true },
@@ -878,7 +883,35 @@
                 'en-US': /^No rank in .+$/,
                 'zh-CN': (text) => translateNoRank(text),
                 'reuse': true
-            }
+            },
+            // Steam / 社区私服菜单
+            { 'en-US': 'Community servers', 'zh-CN': '社区服务器', 'reuse': true },
+            { 'en-US': 'Private server', 'zh-CN': '私服', 'reuse': true },
+            { 'en-US': 'Save server', 'zh-CN': '保存服务器', 'reuse': true },
+            { 'en-US': 'Open status page', 'zh-CN': '打开状态页', 'reuse': true },
+            { 'en-US': 'Connect', 'zh-CN': '连接', 'reuse': true },
+            {
+                'selector': 'input[placeholder="Server name"]',
+                'zh-CN': (el) => el.setAttribute('placeholder', '服务器名称'),
+                'reuse': true
+            },
+            {
+                'en-US': 'The password for this server is incorrect. Access denied.',
+                'zh-CN': '该服务器密码不正确，访问被拒绝。',
+                'reuse': true
+            },
+            {
+                'selector': 'section, .__servers-list, app-nw-menu',
+                'zh-CN': (el) => {
+                    if (!el.innerHTML.includes('server to be added to this list'))
+                        return;
+                    el.innerHTML = el.innerHTML.replace(/Do you want your server to be added to this list\?\s*<a([^>]*)>Read more<\/a>/, '是否希望将您的服务器加入此列表？<a$1>了解更多</a>');
+                },
+                'reuse': true,
+                'ingnoreRepeatedCheck': true
+            },
+            { 'en-US': 'subscription token', 'zh-CN': '订阅令牌', 'reuse': true },
+            { 'en-US': 'Subscription token', 'zh-CN': '订阅令牌', 'reuse': true }
         ]
     };
 
@@ -1355,7 +1388,55 @@
             { 'en-US': 'You cannot create more than 10,000 flags.', 'zh-CN': '旗帜数量不能超过 10,000 个。', 'reuse': true },
             { 'en-US': 'RCL not enough', 'zh-CN': '房间控制等级不足', 'reuse': true },
             { 'en-US': "You don't have access to claim rooms on this shard.", 'zh-CN': '您没有权限在该镜面上占领房间。', 'reuse': true },
+            { 'en-US': "You don't have access to spawn in this season world.", 'zh-CN': '您没有权限在此赛季世界中放置母巢。', 'reuse': true },
             { 'en-US': 'You must own or reserve this room to generate invaders.', 'zh-CN': '您必须拥有或预订该房间，才能生成入侵者。', 'reuse': true },
+            {
+                'en-US': 'This room is marked as Novice Area. Only players with Global Control Level < 4 can spawn here. Please choose another room.',
+                'zh-CN': '该房间位于新手区。仅全局控制等级低于 4 的玩家可在此放置母巢。请选择其他房间。',
+                'reuse': true
+            },
+            {
+                'selector': '.modal-body, md-dialog-content, .md-dialog-content',
+                'zh-CN': (el) => {
+                    if (el.innerHTML.includes('build facilities in your own rooms only')) {
+                        el.innerHTML = el.innerHTML
+                            .replace('<p>You can build facilities in your own rooms only. In order to do that, you must claim the Controller of the room.</p>', '<p>您只能在自己的房间中建造设施。为此，您必须占领该房间的控制器。</p>')
+                            .replace('Read more about territory control in <a target="_blank" href="http://docs.screeps.com/control.html" app-nw-external-link="">How to Play</a> articles.', '关于领地控制，请参阅 <a target="_blank" href="https://screeps-cn.gitee.io/control.html" app-nw-external-link="">游戏手册</a>。')
+                            .replace('Read more about territory control in <a target="_blank" href="http://docs.screeps.com/control.html" app-nw-external-link>How to Play</a> articles.', '关于领地控制，请参阅 <a target="_blank" href="https://screeps-cn.gitee.io/control.html" app-nw-external-link>游戏手册</a>。');
+                    }
+                    if (el.innerHTML.includes('Room Controller Level of this room is insufficient')) {
+                        el.innerHTML = el.innerHTML
+                            .replace('<p>The Room Controller Level of this room is insufficient for building this facility. You have to upgrade your Controller to the needed level.</p>', '<p>该房间的房间控制等级不足以建造此设施。您需要将控制器升级到所需等级。</p>')
+                            .replace('Read more about territory control in <a target="_blank" href="http://docs.screeps.com/control.html" app-nw-external-link="">How to Play</a> articles.', '关于领地控制，请参阅 <a target="_blank" href="https://screeps-cn.gitee.io/control.html" app-nw-external-link="">游戏手册</a>。')
+                            .replace('Read more about territory control in <a target="_blank" href="http://docs.screeps.com/control.html" app-nw-external-link>How to Play</a> articles.', '关于领地控制，请参阅 <a target="_blank" href="https://screeps-cn.gitee.io/control.html" app-nw-external-link>游戏手册</a>。');
+                    }
+                    if (el.innerHTML.includes('settle a room outside the Novice Area')) {
+                        el.innerHTML = el.innerHTML.replace(/<b>Warning![^<]*<\/b>\s*You are to settle a room outside the Novice Area! The <b>Novice Area<\/b> sector was created in order to protect novice players from fights with more skilled ones in the initial stages of the game\. By settling outside of it, you risk becoming an easy prey in the case you are not familiar with the game yet\.<br><br>Are you sure you want to found your colony here\?/, '<b>警告！</b>您即将在新手区外定居！<b>新手区（Novice Area）</b>用于保护新手玩家，避免在游戏初期与更有经验的玩家交战。如果您尚不熟悉游戏，在区外定居可能成为容易被攻击的目标。<br><br>确定要在此建立殖民地吗？');
+                    }
+                    if (el.innerHTML.includes('first room with your first spawn')) {
+                        el.innerHTML = el.innerHTML
+                            .replace('Congratulations!', '恭喜！')
+                            .replace('This is your first room with your first spawn. This is where your expansion within the Screeps World gets started.', '这是您的第一个房间和第一座母巢，您在 Screeps 世界中的扩张将从这里开始。')
+                            .replace(/Since you have just spawned, we have turned on <strong>safe mode<\/strong> in your room\. It means that no other creep will be able to use any harmful methods in this room\. Safe mode lasts 20,000 game ticks \(approx\. 15 hours depending on the tick duration\), so use this grace period to get familiarized with the game and <a([^>]*)>set up your own defenses<\/a>\./, '由于您刚刚放置母巢，我们已在房间中开启<strong>安全模式</strong>。这意味着其他 creep 无法在此房间使用任何有害方法。安全模式持续 20,000 个游戏 tick（约 15 小时，取决于 tick 时长），请利用这段宽限期熟悉游戏并<a$1>建立自己的防御</a>。')
+                            .replace('Good luck and have fun scripting!', '祝您好运，玩得开心！');
+                    }
+                },
+                'reuse': true,
+                'ingnoreRepeatedCheck': true
+            },
+            { 'en-US': 'How to Play', 'zh-CN': '游戏手册', 'reuse': true },
+            { 'en-US': 'Congratulations!', 'zh-CN': '恭喜！', 'reuse': true },
+            { 'en-US': 'Good luck and have fun scripting!', 'zh-CN': '祝您好运，玩得开心！', 'reuse': true },
+            {
+                'en-US': 'The room should meet the following requirements:',
+                'zh-CN': '房间需满足以下条件：',
+                'reuse': true
+            },
+            {
+                'en-US': 'Not occupied by another player. Has the Room Controller for you to capture.\nHas energy sources. Find any claimable room on the game map, enter it,\nand place your first spawn by clicking on any vacant square.',
+                'zh-CN': '未被其他玩家占领，并有可供您占领的房间控制器。\n拥有能量源。请在游戏地图上找到任意可占领房间，进入后点击空地放置您的第一座母巢。',
+                'reuse': true
+            },
             // 脚本编辑器
             { 'en-US': 'Clone branch', 'zh-CN': '克隆分支', 'reuse': true },
             {
@@ -2096,7 +2177,48 @@
             { 'en-US': 'This creep will be deleted soon', 'zh-CN': '此 creep 即将被删除', 'reuse': true },
             { 'en-US': 'Cancel deletion', 'zh-CN': '取消删除', 'reuse': true },
             { 'en-US': 'You have reached the maximum creep level', 'zh-CN': '您已达到 creep 等级上限', 'reuse': true },
-            { 'en-US': 'You need to have a Power Spawn in the world.', 'zh-CN': '您需要在世界中拥有一座超能母巢。', 'reuse': true }
+            { 'en-US': 'You need to have a Power Spawn in the world.', 'zh-CN': '您需要在世界中拥有一座超能母巢。', 'reuse': true },
+            // 超能纪元宣传 / 删除确认 / 命名校验
+            { 'en-US': 'Jump into Power Era', 'zh-CN': '进入超能纪元', 'reuse': true },
+            { 'en-US': 'Power Era on Screeps has begun!', 'zh-CN': 'Screeps 的超能纪元已经开启！', 'reuse': true },
+            { 'en-US': 'The first Power Creep class is', 'zh-CN': '首个超能 creep 职业现已', 'reuse': true },
+            { 'en-US': 'available now: Operator', 'zh-CN': '开放：Operator', 'reuse': true },
+            {
+                'en-US': 'Upgrade your Global Power level to 3 immediately',
+                'zh-CN': '立即将全局超能等级提升至 3',
+                'reuse': true
+            },
+            {
+                'en-US': 'to spawn your first Power Creep!',
+                'zh-CN': '以生成您的第一个超能 creep！',
+                'reuse': true
+            },
+            { 'en-US': 'Read blog post', 'zh-CN': '阅读博客文章', 'reuse': true },
+            {
+                'en-US': 'Your Power Level should be less than 3.',
+                'zh-CN': '您的超能等级须低于 3。',
+                'reuse': true
+            },
+            { 'en-US': 'The offer is limited:', 'zh-CN': '优惠限时：', 'reuse': true },
+            { 'en-US': 'remaining.', 'zh-CN': '后结束。', 'reuse': true },
+            {
+                'en-US': 'Your account Global Power Level is not enough.',
+                'zh-CN': '您账户的全局超能等级不足。',
+                'reuse': true
+            },
+            {
+                'en-US': 'Name has reached maximum limit of 50 characters allowed',
+                'zh-CN': '名称已达到 50 个字符的上限',
+                'reuse': true
+            },
+            { 'en-US': 'You will', 'zh-CN': '您将', 'reuse': true },
+            { 'en-US': 'lose 1 Power Level', 'zh-CN': '失去 1 点超能等级', 'reuse': true },
+            { 'en-US': 'in your account!', 'zh-CN': '（账户内）！', 'reuse': true },
+            {
+                'en-US': /\d+ experimentation periods left/,
+                'zh-CN': (text) => text.replace('experimentation periods left', '个实验期剩余'),
+                'reuse': true
+            }
         ]
     };
     // 由于 pc 的血量、容量和升级按钮的文本都是放在 ::before 里的，所以这里需要伪造一个新的 ::before 来替换内容
@@ -2655,6 +2777,42 @@
                 'en-US': /^No rank in .+$/,
                 'zh-CN': (text) => translateNoRank(text),
                 'reuse': true
+            },
+            // 装饰编辑 / 房间选择 / 转移与激活数量弹窗
+            { 'en-US': 'Do you really want to reset all changes?', 'zh-CN': '确定要重置全部修改吗？', 'reuse': true },
+            { 'en-US': 'My rooms', 'zh-CN': '我的房间', 'reuse': true },
+            { 'en-US': 'Reserved rooms', 'zh-CN': '已预订房间', 'reuse': true },
+            {
+                'selector': 'h1, h2, h3, .modal-title, md-dialog-content, .mat-dialog-title, [class*="prompt"]',
+                'zh-CN': (el) => {
+                    const html = el.innerHTML;
+                    if (!html.includes('do you want to transfer') && !html.includes('do you want to activate'))
+                        return;
+                    el.innerHTML = html
+                        .replace('How many <span class="--color-text-pixels">Pixels</span> do you want to transfer?', '您要转移多少 <span class="--color-text-pixels">像素</span>？')
+                        .replace('How many <span class="--color-text-cpu-unlock">CPU Unlocks</span> do you want to transfer?', '您要转移多少 <span class="--color-text-cpu-unlock">CPU 解锁</span>？')
+                        .replace('How many <span class="--color-text-cpu-unlock">CPU Unlocks</span> do you want to activate?', '您要激活多少 <span class="--color-text-cpu-unlock">CPU 解锁</span>？')
+                        .replace('How many <span class="--color-text-keys">Access keys</span> do you want to transfer?', '您要转移多少 <span class="--color-text-keys">访问密钥</span>？');
+                },
+                'reuse': true,
+                'ingnoreRepeatedCheck': true
+            },
+            {
+                'selector': 'button, .btn, [mat-button]',
+                'zh-CN': (el) => {
+                    const html = el.innerHTML;
+                    if (html.includes('to Steam') && (html.includes('Transfer') || html.includes('app-icon-'))) {
+                        el.innerHTML = html
+                            .replace(/^Transfer(&nbsp;|\s)/, '转移$1')
+                            .replace(/(&nbsp;|\s)to Steam$/, '$1到 Steam');
+                        return;
+                    }
+                    if (html.includes('app-icon-cpu-unlock') && html.includes('Activate')) {
+                        el.innerHTML = html.replace(/^Activate(&nbsp;|\s)/, '激活$1');
+                    }
+                },
+                'reuse': true,
+                'ingnoreRepeatedCheck': true
             }
         ]
     };
@@ -3131,7 +3289,36 @@
                 'en-US': 'You still have CPU Credits to spend. To activate your subscription under the new model, please convert your Credits into subscription days.',
                 'zh-CN': '您仍有 CPU 点数未使用。要按新模式激活订阅，请先将点数转换为订阅天数。',
                 'reuse': true
-            }
+            },
+            {
+                'selector': 'body > app2-router-outlet > app-enter-base p, app-enter-base p',
+                'zh-CN': (el) => {
+                    el.innerHTML = el.innerHTML
+                        .replace('Develop your colony and make your mark <br>in the history of this huge everlasting world.', '无限制地发展您的殖民地，在这个巨大永恒世界的历史上留下您的印记。')
+                        .replace('Develop your colony and make your mark in the history of this huge everlasting world.', '无限制地发展您的殖民地，在这个巨大永恒世界的历史上留下您的印记。');
+                },
+                'reuse': true,
+                'ingnoreRepeatedCheck': true
+            },
+            { 'en-US': 'Get Access', 'zh-CN': '获取通行权限', 'reuse': true },
+            { 'en-US': 'View first season', 'zh-CN': '查看首个赛季', 'reuse': true },
+            {
+                'selector': 'app-enter-base li, app-enter-base .__actions, app-enter-base section',
+                'zh-CN': (el) => {
+                    if (!el.innerHTML.includes('A new season every 3 months'))
+                        return;
+                    el.innerHTML = el.innerHTML.replace(/<b>A new season every 3 months<\/b> introduces different arenas and\s*challenges to keep the meta changing and leave room for\s*newcomers\./, '<b>每 3 个月开启新赛季</b>，引入不同的竞技场与挑战，保持环境变化并为新人留出空间。');
+                },
+                'reuse': true,
+                'ingnoreRepeatedCheck': true
+            },
+            {
+                'en-US': 'Buy with',
+                'zh-CN': '花费',
+                'reuse': true
+            },
+            { 'en-US': 'Access Keys', 'zh-CN': '访问密钥', 'reuse': true },
+            { 'en-US': 'Your Steam key:', 'zh-CN': '您的 Steam 密钥：', 'reuse': true }
         ]
     };
 
@@ -3164,7 +3351,8 @@
             { 'en-US': /hours/, 'zh-CN': (text) => text.replace('hours', '小时里您将无法再次编辑该配置'), 'reuse': true },
             { 'en-US': 'Do you want to proceed?', 'zh-CN': '确定要继续吗？', 'reuse': true },
             { 'en-US': 'Ok', 'zh-CN': '确定', 'reuse': true },
-            { 'en-US': 'Cancel', 'zh-CN': '取消', 'reuse': true }
+            { 'en-US': 'Cancel', 'zh-CN': '取消', 'reuse': true },
+            { 'en-US': 'You have exceeded shard CPU limit', 'zh-CN': '已超出该镜面的 CPU 上限', 'reuse': true }
         ]
     };
 
@@ -3218,6 +3406,11 @@
                 'reuse': true
             },
             { 'en-US': 'Display:', 'zh-CN': '显示：', 'reuse': true },
+            {
+                'en-US': /^Display: /,
+                'zh-CN': (text) => text.replace(/^Display: /, '显示：').replace(/Owner control level|Claimable|Minerals|Power enabled|Control points for the last 1 hour|Control points for the last 24 hours|Control points for the last 7 days|Energy harvested for the last 1 hour|Energy harvested for the last 24 hours|Energy harvested for the last 7 days|Energy spent on construction for the last 1 hour|Energy spent on construction for the last 24 hours|Energy spent on construction for the last 7 days|Energy spent on creeps for the last 1 hour|Energy spent on creeps for the last 24 hours|Energy spent on creeps for the last 7 days|Creeps produced for the last 1 hour|Creeps produced for the last 24 hours|Creeps produced for the last 7 days|Creeps lost for the last 1 hour|Creeps lost for the last 24 hours|Creeps lost for the last 7 days|Power processed for the last 1 hour|Power processed for the last 24 hours|Power processed for the last 7 days|None/g, (m) => GRAPH_SELECT_LIST$1[m] || m),
+                'reuse': true
+            },
             { 'en-US': 'Toggle units', 'zh-CN': '开关单位显示', 'reuse': true },
             { 'en-US': 'Owner:', 'zh-CN': '所有者：', 'reuse': true },
             { 'en-US': 'None', 'zh-CN': '无', 'reuse': true },
@@ -3674,7 +3867,20 @@
             { 'en-US': 'Qualify', 'zh-CN': '资格', 'reuse': true },
             { 'en-US': 'User', 'zh-CN': '用户', 'reuse': true },
             { 'en-US': 'Description', 'zh-CN': '描述', 'reuse': true },
-            { 'en-US': 'Hide sent', 'zh-CN': '隐藏已发送', 'reuse': true }
+            { 'en-US': 'Hide sent', 'zh-CN': '隐藏已发送', 'reuse': true },
+            // 赛季落地页 / 通行
+            { 'en-US': 'Get Access', 'zh-CN': '获取通行权限', 'reuse': true },
+            { 'en-US': 'View first season', 'zh-CN': '查看首个赛季', 'reuse': true },
+            {
+                'selector': 'li, section, article, .__actions',
+                'zh-CN': (el) => {
+                    if (!el.innerHTML.includes('A new season every 3 months'))
+                        return;
+                    el.innerHTML = el.innerHTML.replace(/<b>A new season every 3 months<\/b> introduces different arenas and\s*challenges to keep the meta changing and leave room for\s*newcomers\./, '<b>每 3 个月开启新赛季</b>，引入不同的竞技场与挑战，保持环境变化并为新人留出空间。');
+                },
+                'reuse': true,
+                'ingnoreRepeatedCheck': true
+            }
         ]
     };
 
