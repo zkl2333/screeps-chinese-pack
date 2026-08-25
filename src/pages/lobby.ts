@@ -85,7 +85,23 @@ const content: PageContent = {
         { 'en-US': 'Qualify', 'zh-CN': '资格', 'reuse': true },
         { 'en-US': 'User', 'zh-CN': '用户', 'reuse': true },
         { 'en-US': 'Description', 'zh-CN': '描述', 'reuse': true },
-        { 'en-US': 'Hide sent', 'zh-CN': '隐藏已发送', 'reuse': true }
+        { 'en-US': 'Hide sent', 'zh-CN': '隐藏已发送', 'reuse': true },
+
+        // 赛季落地页 / 通行
+        { 'en-US': 'Get Access', 'zh-CN': '获取通行权限', 'reuse': true },
+        { 'en-US': 'View first season', 'zh-CN': '查看首个赛季', 'reuse': true },
+        {
+            'selector': 'li, section, article, .__actions',
+            'zh-CN': (el: HTMLElement) => {
+                if (!el.innerHTML.includes('A new season every 3 months')) return
+                el.innerHTML = el.innerHTML.replace(
+                    /<b>A new season every 3 months<\/b> introduces different arenas and\s*challenges to keep the meta changing and leave room for\s*newcomers\./,
+                    '<b>每 3 个月开启新赛季</b>，引入不同的竞技场与挑战，保持环境变化并为新人留出空间。'
+                )
+            },
+            'reuse': true,
+            'ingnoreRepeatedCheck': true
+        }
     ]
 }
 

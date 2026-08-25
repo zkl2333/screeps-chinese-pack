@@ -365,7 +365,82 @@ const content: PageContent = {
         { 'en-US': 'You cannot create more than 10,000 flags.', 'zh-CN': '旗帜数量不能超过 10,000 个。', 'reuse': true },
         { 'en-US': 'RCL not enough', 'zh-CN': '房间控制等级不足', 'reuse': true },
         { 'en-US': "You don't have access to claim rooms on this shard.", 'zh-CN': '您没有权限在该镜面上占领房间。', 'reuse': true },
+        { 'en-US': "You don't have access to spawn in this season world.", 'zh-CN': '您没有权限在此赛季世界中放置母巢。', 'reuse': true },
         { 'en-US': 'You must own or reserve this room to generate invaders.', 'zh-CN': '您必须拥有或预订该房间，才能生成入侵者。', 'reuse': true },
+        {
+            'en-US': 'This room is marked as Novice Area. Only players with Global Control Level < 4 can spawn here. Please choose another room.',
+            'zh-CN': '该房间位于新手区。仅全局控制等级低于 4 的玩家可在此放置母巢。请选择其他房间。',
+            'reuse': true
+        },
+        {
+            'selector': '.modal-body, md-dialog-content, .md-dialog-content',
+            'zh-CN': (el: HTMLElement) => {
+                if (el.innerHTML.includes('build facilities in your own rooms only')) {
+                    el.innerHTML = el.innerHTML
+                        .replace(
+                            '<p>You can build facilities in your own rooms only. In order to do that, you must claim the Controller of the room.</p>',
+                            '<p>您只能在自己的房间中建造设施。为此，您必须占领该房间的控制器。</p>'
+                        )
+                        .replace(
+                            'Read more about territory control in <a target="_blank" href="http://docs.screeps.com/control.html" app-nw-external-link="">How to Play</a> articles.',
+                            '关于领地控制，请参阅 <a target="_blank" href="https://screeps-cn.gitee.io/control.html" app-nw-external-link="">游戏手册</a>。'
+                        )
+                        .replace(
+                            'Read more about territory control in <a target="_blank" href="http://docs.screeps.com/control.html" app-nw-external-link>How to Play</a> articles.',
+                            '关于领地控制，请参阅 <a target="_blank" href="https://screeps-cn.gitee.io/control.html" app-nw-external-link>游戏手册</a>。'
+                        )
+                }
+                if (el.innerHTML.includes('Room Controller Level of this room is insufficient')) {
+                    el.innerHTML = el.innerHTML
+                        .replace(
+                            '<p>The Room Controller Level of this room is insufficient for building this facility. You have to upgrade your Controller to the needed level.</p>',
+                            '<p>该房间的房间控制等级不足以建造此设施。您需要将控制器升级到所需等级。</p>'
+                        )
+                        .replace(
+                            'Read more about territory control in <a target="_blank" href="http://docs.screeps.com/control.html" app-nw-external-link="">How to Play</a> articles.',
+                            '关于领地控制，请参阅 <a target="_blank" href="https://screeps-cn.gitee.io/control.html" app-nw-external-link="">游戏手册</a>。'
+                        )
+                        .replace(
+                            'Read more about territory control in <a target="_blank" href="http://docs.screeps.com/control.html" app-nw-external-link>How to Play</a> articles.',
+                            '关于领地控制，请参阅 <a target="_blank" href="https://screeps-cn.gitee.io/control.html" app-nw-external-link>游戏手册</a>。'
+                        )
+                }
+                if (el.innerHTML.includes('settle a room outside the Novice Area')) {
+                    el.innerHTML = el.innerHTML.replace(
+                        /<b>Warning![^<]*<\/b>\s*You are to settle a room outside the Novice Area! The <b>Novice Area<\/b> sector was created in order to protect novice players from fights with more skilled ones in the initial stages of the game\. By settling outside of it, you risk becoming an easy prey in the case you are not familiar with the game yet\.<br><br>Are you sure you want to found your colony here\?/,
+                        '<b>警告！</b>您即将在新手区外定居！<b>新手区（Novice Area）</b>用于保护新手玩家，避免在游戏初期与更有经验的玩家交战。如果您尚不熟悉游戏，在区外定居可能成为容易被攻击的目标。<br><br>确定要在此建立殖民地吗？'
+                    )
+                }
+                if (el.innerHTML.includes('first room with your first spawn')) {
+                    el.innerHTML = el.innerHTML
+                        .replace('Congratulations!', '恭喜！')
+                        .replace(
+                            'This is your first room with your first spawn. This is where your expansion within the Screeps World gets started.',
+                            '这是您的第一个房间和第一座母巢，您在 Screeps 世界中的扩张将从这里开始。'
+                        )
+                        .replace(
+                            /Since you have just spawned, we have turned on <strong>safe mode<\/strong> in your room\. It means that no other creep will be able to use any harmful methods in this room\. Safe mode lasts 20,000 game ticks \(approx\. 15 hours depending on the tick duration\), so use this grace period to get familiarized with the game and <a([^>]*)>set up your own defenses<\/a>\./,
+                            '由于您刚刚放置母巢，我们已在房间中开启<strong>安全模式</strong>。这意味着其他 creep 无法在此房间使用任何有害方法。安全模式持续 20,000 个游戏 tick（约 15 小时，取决于 tick 时长），请利用这段宽限期熟悉游戏并<a$1>建立自己的防御</a>。'
+                        )
+                        .replace('Good luck and have fun scripting!', '祝您好运，玩得开心！')
+                }
+            },
+            'reuse': true,
+            'ingnoreRepeatedCheck': true
+        },
+        { 'en-US': 'How to Play', 'zh-CN': '游戏手册', 'reuse': true },
+        { 'en-US': 'Congratulations!', 'zh-CN': '恭喜！', 'reuse': true },
+        { 'en-US': 'Good luck and have fun scripting!', 'zh-CN': '祝您好运，玩得开心！', 'reuse': true },
+        {
+            'en-US': 'The room should meet the following requirements:',
+            'zh-CN': '房间需满足以下条件：',
+            'reuse': true
+        },
+        {
+            'en-US': 'Not occupied by another player. Has the Room Controller for you to capture.\nHas energy sources. Find any claimable room on the game map, enter it,\nand place your first spawn by clicking on any vacant square.',
+            'zh-CN': '未被其他玩家占领，并有可供您占领的房间控制器。\n拥有能量源。请在游戏地图上找到任意可占领房间，进入后点击空地放置您的第一座母巢。',
+            'reuse': true
+        },
 
         // 脚本编辑器
         { 'en-US': 'Clone branch', 'zh-CN': '克隆分支', 'reuse': true },

@@ -102,7 +102,44 @@ const content: PageContent = {
             'en-US': 'You still have CPU Credits to spend. To activate your subscription under the new model, please convert your Credits into subscription days.',
             'zh-CN': '您仍有 CPU 点数未使用。要按新模式激活订阅，请先将点数转换为订阅天数。',
             'reuse': true
-        }
+        },
+        {
+            'selector': 'body > app2-router-outlet > app-enter-base p, app-enter-base p',
+            'zh-CN': (el: HTMLElement) => {
+                el.innerHTML = el.innerHTML
+                    .replace(
+                        'Develop your colony and make your mark <br>in the history of this huge everlasting world.',
+                        '无限制地发展您的殖民地，在这个巨大永恒世界的历史上留下您的印记。'
+                    )
+                    .replace(
+                        'Develop your colony and make your mark in the history of this huge everlasting world.',
+                        '无限制地发展您的殖民地，在这个巨大永恒世界的历史上留下您的印记。'
+                    )
+            },
+            'reuse': true,
+            'ingnoreRepeatedCheck': true
+        },
+        { 'en-US': 'Get Access', 'zh-CN': '获取通行权限', 'reuse': true },
+        { 'en-US': 'View first season', 'zh-CN': '查看首个赛季', 'reuse': true },
+        {
+            'selector': 'app-enter-base li, app-enter-base .__actions, app-enter-base section',
+            'zh-CN': (el: HTMLElement) => {
+                if (!el.innerHTML.includes('A new season every 3 months')) return
+                el.innerHTML = el.innerHTML.replace(
+                    /<b>A new season every 3 months<\/b> introduces different arenas and\s*challenges to keep the meta changing and leave room for\s*newcomers\./,
+                    '<b>每 3 个月开启新赛季</b>，引入不同的竞技场与挑战，保持环境变化并为新人留出空间。'
+                )
+            },
+            'reuse': true,
+            'ingnoreRepeatedCheck': true
+        },
+        {
+            'en-US': 'Buy with',
+            'zh-CN': '花费',
+            'reuse': true
+        },
+        { 'en-US': 'Access Keys', 'zh-CN': '访问密钥', 'reuse': true },
+        { 'en-US': 'Your Steam key:', 'zh-CN': '您的 Steam 密钥：', 'reuse': true }
     ]
 }
 

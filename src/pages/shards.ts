@@ -32,7 +32,8 @@ const content: PageContent = {
         { 'en-US': 'Do you want to proceed?', 'zh-CN': '确定要继续吗？', 'reuse': true },
 
         { 'en-US': 'Ok', 'zh-CN': '确定', 'reuse': true },
-        { 'en-US': 'Cancel', 'zh-CN': '取消', 'reuse': true }
+        { 'en-US': 'Cancel', 'zh-CN': '取消', 'reuse': true },
+        { 'en-US': 'You have exceeded shard CPU limit', 'zh-CN': '已超出该镜面的 CPU 上限', 'reuse': true }
     ]
 }
 

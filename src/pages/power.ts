@@ -227,7 +227,49 @@ const content: PageContent = {
         { 'en-US': 'This creep will be deleted soon', 'zh-CN': '此 creep 即将被删除', 'reuse': true },
         { 'en-US': 'Cancel deletion', 'zh-CN': '取消删除', 'reuse': true },
         { 'en-US': 'You have reached the maximum creep level', 'zh-CN': '您已达到 creep 等级上限', 'reuse': true },
-        { 'en-US': 'You need to have a Power Spawn in the world.', 'zh-CN': '您需要在世界中拥有一座超能母巢。', 'reuse': true }
+        { 'en-US': 'You need to have a Power Spawn in the world.', 'zh-CN': '您需要在世界中拥有一座超能母巢。', 'reuse': true },
+
+        // 超能纪元宣传 / 删除确认 / 命名校验
+        { 'en-US': 'Jump into Power Era', 'zh-CN': '进入超能纪元', 'reuse': true },
+        { 'en-US': 'Power Era on Screeps has begun!', 'zh-CN': 'Screeps 的超能纪元已经开启！', 'reuse': true },
+        { 'en-US': 'The first Power Creep class is', 'zh-CN': '首个超能 creep 职业现已', 'reuse': true },
+        { 'en-US': 'available now: Operator', 'zh-CN': '开放：Operator', 'reuse': true },
+        {
+            'en-US': 'Upgrade your Global Power level to 3 immediately',
+            'zh-CN': '立即将全局超能等级提升至 3',
+            'reuse': true
+        },
+        {
+            'en-US': 'to spawn your first Power Creep!',
+            'zh-CN': '以生成您的第一个超能 creep！',
+            'reuse': true
+        },
+        { 'en-US': 'Read blog post', 'zh-CN': '阅读博客文章', 'reuse': true },
+        {
+            'en-US': 'Your Power Level should be less than 3.',
+            'zh-CN': '您的超能等级须低于 3。',
+            'reuse': true
+        },
+        { 'en-US': 'The offer is limited:', 'zh-CN': '优惠限时：', 'reuse': true },
+        { 'en-US': 'remaining.', 'zh-CN': '后结束。', 'reuse': true },
+        {
+            'en-US': 'Your account Global Power Level is not enough.',
+            'zh-CN': '您账户的全局超能等级不足。',
+            'reuse': true
+        },
+        {
+            'en-US': 'Name has reached maximum limit of 50 characters allowed',
+            'zh-CN': '名称已达到 50 个字符的上限',
+            'reuse': true
+        },
+        { 'en-US': 'You will', 'zh-CN': '您将', 'reuse': true },
+        { 'en-US': 'lose 1 Power Level', 'zh-CN': '失去 1 点超能等级', 'reuse': true },
+        { 'en-US': 'in your account!', 'zh-CN': '（账户内）！', 'reuse': true },
+        {
+            'en-US': /\d+ experimentation periods left/,
+            'zh-CN': (text: string) => text.replace('experimentation periods left', '个实验期剩余'),
+            'reuse': true
+        }
     ]
 }
 

@@ -53,6 +53,14 @@ const content: PageContent = {
         },
 
         { 'en-US': 'Display:', 'zh-CN': '显示：', 'reuse': true },
+        {
+            'en-US': /^Display: /,
+            'zh-CN': (text: string) => text.replace(/^Display: /, '显示：').replace(
+                /Owner control level|Claimable|Minerals|Power enabled|Control points for the last 1 hour|Control points for the last 24 hours|Control points for the last 7 days|Energy harvested for the last 1 hour|Energy harvested for the last 24 hours|Energy harvested for the last 7 days|Energy spent on construction for the last 1 hour|Energy spent on construction for the last 24 hours|Energy spent on construction for the last 7 days|Energy spent on creeps for the last 1 hour|Energy spent on creeps for the last 24 hours|Energy spent on creeps for the last 7 days|Creeps produced for the last 1 hour|Creeps produced for the last 24 hours|Creeps produced for the last 7 days|Creeps lost for the last 1 hour|Creeps lost for the last 24 hours|Creeps lost for the last 7 days|Power processed for the last 1 hour|Power processed for the last 24 hours|Power processed for the last 7 days|None/g,
+                (m: string) => GRAPH_SELECT_LIST[m] || m
+            ),
+            'reuse': true
+        },
         { 'en-US': 'Toggle units', 'zh-CN': '开关单位显示', 'reuse': true },
         { 'en-US': 'Owner:', 'zh-CN': '所有者：', 'reuse': true },
         { 'en-US': 'None', 'zh-CN': '无', 'reuse': true },

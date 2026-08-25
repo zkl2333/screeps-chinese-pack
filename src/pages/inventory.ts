@@ -385,6 +385,54 @@ const content: PageContent = {
             'en-US': /^No rank in .+$/,
             'zh-CN': (text: string) => translateNoRank(text),
             'reuse': true
+        },
+
+        // 装饰编辑 / 房间选择 / 转移与激活数量弹窗
+        { 'en-US': 'Do you really want to reset all changes?', 'zh-CN': '确定要重置全部修改吗？', 'reuse': true },
+        { 'en-US': 'My rooms', 'zh-CN': '我的房间', 'reuse': true },
+        { 'en-US': 'Reserved rooms', 'zh-CN': '已预订房间', 'reuse': true },
+        {
+            'selector': 'h1, h2, h3, .modal-title, md-dialog-content, .mat-dialog-title, [class*="prompt"]',
+            'zh-CN': (el: HTMLElement) => {
+                const html = el.innerHTML
+                if (!html.includes('do you want to transfer') && !html.includes('do you want to activate')) return
+                el.innerHTML = html
+                    .replace(
+                        'How many <span class="--color-text-pixels">Pixels</span> do you want to transfer?',
+                        '您要转移多少 <span class="--color-text-pixels">像素</span>？'
+                    )
+                    .replace(
+                        'How many <span class="--color-text-cpu-unlock">CPU Unlocks</span> do you want to transfer?',
+                        '您要转移多少 <span class="--color-text-cpu-unlock">CPU 解锁</span>？'
+                    )
+                    .replace(
+                        'How many <span class="--color-text-cpu-unlock">CPU Unlocks</span> do you want to activate?',
+                        '您要激活多少 <span class="--color-text-cpu-unlock">CPU 解锁</span>？'
+                    )
+                    .replace(
+                        'How many <span class="--color-text-keys">Access keys</span> do you want to transfer?',
+                        '您要转移多少 <span class="--color-text-keys">访问密钥</span>？'
+                    )
+            },
+            'reuse': true,
+            'ingnoreRepeatedCheck': true
+        },
+        {
+            'selector': 'button, .btn, [mat-button]',
+            'zh-CN': (el: HTMLElement) => {
+                const html = el.innerHTML
+                if (html.includes('to Steam') && (html.includes('Transfer') || html.includes('app-icon-'))) {
+                    el.innerHTML = html
+                        .replace(/^Transfer(&nbsp;|\s)/, '转移$1')
+                        .replace(/(&nbsp;|\s)to Steam$/, '$1到 Steam')
+                    return
+                }
+                if (html.includes('app-icon-cpu-unlock') && html.includes('Activate')) {
+                    el.innerHTML = html.replace(/^Activate(&nbsp;|\s)/, '激活$1')
+                }
+            },
+            'reuse': true,
+            'ingnoreRepeatedCheck': true
         }
     ]
 }

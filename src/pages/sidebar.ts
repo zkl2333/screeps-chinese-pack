@@ -15,6 +15,7 @@ const content: PageContent = {
         { 'en-US': 'Inventory', 'zh-CN': '库存', 'reuse': true },
         { 'en-US': 'Switch to', 'zh-CN': '切换至', 'reuse': true },
         { 'en-US': 'Season world', 'zh-CN': '赛季世界', 'reuse': true },
+        { 'en-US': 'Switch to Season world', 'zh-CN': '切换至赛季世界', 'reuse': true },
         { 'en-US': 'Arena', 'zh-CN': '竞技场', 'reuse': true },
 
         { 'en-US': 'Documentation', 'zh-CN': '文档', 'reuse': true },
@@ -27,6 +28,10 @@ const content: PageContent = {
         { 'en-US': 'Messages', 'zh-CN': '消息', 'reuse': true },
         { 'en-US': 'Chat', 'zh-CN': '聊天', 'reuse': true },
         { 'en-US': 'News', 'zh-CN': '新闻', 'reuse': true },
+        { 'en-US': 'Discord', 'zh-CN': 'Discord', 'reuse': true },
+        { 'en-US': 'Reddit', 'zh-CN': 'Reddit', 'reuse': true },
+        { 'en-US': 'Facebook', 'zh-CN': 'Facebook', 'reuse': true },
+        { 'en-US': 'Other resources', 'zh-CN': '其他资源', 'reuse': true },
         { 'en-US': 'Report a problem', 'zh-CN': '问题上报', 'reuse': true },
 
         { 'en-US': 'Blog', 'zh-CN': '博客', 'reuse': true },
@@ -208,7 +213,38 @@ const content: PageContent = {
             'en-US': /^No rank in .+$/,
             'zh-CN': (text: string) => translateNoRank(text),
             'reuse': true
-        }
+        },
+
+        // Steam / 社区私服菜单
+        { 'en-US': 'Community servers', 'zh-CN': '社区服务器', 'reuse': true },
+        { 'en-US': 'Private server', 'zh-CN': '私服', 'reuse': true },
+        { 'en-US': 'Save server', 'zh-CN': '保存服务器', 'reuse': true },
+        { 'en-US': 'Open status page', 'zh-CN': '打开状态页', 'reuse': true },
+        { 'en-US': 'Connect', 'zh-CN': '连接', 'reuse': true },
+        {
+            'selector': 'input[placeholder="Server name"]',
+            'zh-CN': (el: HTMLElement) => el.setAttribute('placeholder', '服务器名称'),
+            'reuse': true
+        },
+        {
+            'en-US': 'The password for this server is incorrect. Access denied.',
+            'zh-CN': '该服务器密码不正确，访问被拒绝。',
+            'reuse': true
+        },
+        {
+            'selector': 'section, .__servers-list, app-nw-menu',
+            'zh-CN': (el: HTMLElement) => {
+                if (!el.innerHTML.includes('server to be added to this list')) return
+                el.innerHTML = el.innerHTML.replace(
+                    /Do you want your server to be added to this list\?\s*<a([^>]*)>Read more<\/a>/,
+                    '是否希望将您的服务器加入此列表？<a$1>了解更多</a>'
+                )
+            },
+            'reuse': true,
+            'ingnoreRepeatedCheck': true
+        },
+        { 'en-US': 'subscription token', 'zh-CN': '订阅令牌', 'reuse': true },
+        { 'en-US': 'Subscription token', 'zh-CN': '订阅令牌', 'reuse': true }
     ]
 }
 
