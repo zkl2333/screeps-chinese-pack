@@ -1,7 +1,7 @@
 const content: PageContent = {
     hashs: ['#!/shards', '#!/shards2'],
     content: [
-        { 'en-US': 'Shards', 'zh-CN': '镜面' },
+        { 'en-US': 'Shards', 'zh-CN': 'Shard' },
         {
             'selector': '._back',
             'zh-CN': (el: HTMLElement) => {
@@ -9,8 +9,8 @@ const content: PageContent = {
             }
         },
 
-        { 'en-US': 'World shards are isolated from each other and run your code separately.', 'zh-CN': '各个世界镜面彼此独立，并分别运行您的代码。' },
-        { 'en-US': 'Your creeps can travel between them using special portals.', 'zh-CN': '您的 creep 可通过特殊传送门在不同镜面之间穿行。' },
+        { 'en-US': 'World shards are isolated from each other and run your code separately.', 'zh-CN': '各个世界 Shard 彼此独立，并分别运行您的代码。' },
+        { 'en-US': 'Your creeps can travel between them using special portals.', 'zh-CN': '您的 creep 可通过特殊传送门在不同 Shard 之间穿行。' },
         { 'en-US': 'Learn more', 'zh-CN': '了解更多' },
 
         { 'en-US': 'claimable rooms', 'zh-CN': '可占领房间', 'reuse': true },
@@ -26,14 +26,14 @@ const content: PageContent = {
         { 'en-US': 'Cancel', 'zh-CN': '取消' },
 
         // 分配确认提示
-        { 'en-US': 'You\'re going to re-assign your CPU to the following shards:', 'zh-CN': '您将把 CPU 重新分配给以下镜面：', 'reuse': true },
+        { 'en-US': 'You\'re going to re-assign your CPU to the following shards:', 'zh-CN': '您将把 CPU 重新分配给以下 Shard：', 'reuse': true },
         { 'en-US': 'You will not be able to change these settings in the next', 'zh-CN': '在接下来的 ', 'reuse': true },
         { 'en-US': /hours/, 'zh-CN': (text: string) => text.replace('hours', '小时里您将无法再次编辑该配置'), 'reuse': true },
         { 'en-US': 'Do you want to proceed?', 'zh-CN': '确定要继续吗？', 'reuse': true },
 
         { 'en-US': 'Ok', 'zh-CN': '确定', 'reuse': true },
         { 'en-US': 'Cancel', 'zh-CN': '取消', 'reuse': true },
-        { 'en-US': 'You have exceeded shard CPU limit', 'zh-CN': '已超出该镜面的 CPU 上限', 'reuse': true }
+        { 'en-US': 'You have exceeded shard CPU limit', 'zh-CN': '已超出该 Shard 的 CPU 上限', 'reuse': true }
     ]
 }
 

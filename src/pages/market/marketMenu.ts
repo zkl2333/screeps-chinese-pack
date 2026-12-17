@@ -1,3 +1,5 @@
+import { getResourceTranslations } from '@/utils/glossary'
+
 const content: PageContent = {
     hashs: ['#!/market/all', '#!/market/my', '#!/market/history', '#!/market2'],
     content: [
@@ -15,7 +17,10 @@ const content: PageContent = {
         { 'en-US': 'You have no orders', 'zh-CN': '您还没有订单', 'reuse': true },
         { 'en-US': 'Create an order using the', 'zh-CN': '创建订单请参考', 'reuse': true },
         { 'en-US': 'Market API.', 'zh-CN': '市场 API。', 'reuse': true },
-        { 'en-US': 'Create order', 'zh-CN': '创建订单', 'reuse': true }
+        { 'en-US': 'Create order', 'zh-CN': '创建订单', 'reuse': true },
+
+        // 资源与商品名称（来自 screeps-glossary）
+        ...getResourceTranslations()
     ]
 }
 

@@ -20,8 +20,8 @@ const content: PageContent = {
 
     content: [
         // 无 Power Creep 时
-        { 'en-US': 'You have no Power Creeps yet.', 'zh-CN': '您还没有超能 creep。' },
-        { 'en-US': 'You need 1 free Power Level in your account to create a new Power Creep.', 'zh-CN': '您需要一个账户内空余的超能等级来创建新的超能 creep。' },
+        { 'en-US': 'You have no Power Creeps yet.', 'zh-CN': '您还没有 Power Creep。' },
+        { 'en-US': 'You need 1 free Power Level in your account to create a new Power Creep.', 'zh-CN': '您需要一个账户内空余的 Power 等级来创建新的 Power Creep。' },
         { 'en-US': 'Upgrade', 'zh-CN': '升级' },
         { 'en-US': 'Back', 'zh-CN': '返回', 'reuse': true },
 
@@ -34,7 +34,7 @@ const content: PageContent = {
         },
         {
             'en-US': 'This power creep is not very useful on its own, but it’s a team player. It influences and affects regular creeps, both friendly and hostile.',
-            'zh-CN': '这种超能 creep 单独作战并不突出，但擅长团队配合，能影响友方和敌方的普通 creep。',
+            'zh-CN': '这种 Power Creep 单独作战并不突出，但擅长团队配合，能影响友方和敌方的普通 creep。',
             'reuse': true
         },
         {
@@ -44,7 +44,7 @@ const content: PageContent = {
         },
         { 'en-US': '(Under development)', 'zh-CN': '（开发中）', 'reuse': true },
         { 'en-US': 'Learn more', 'zh-CN': '了解更多' },
-        { 'en-US': 'Global Power Level:', 'zh-CN': '全局超能等级：', 'reuse': true },
+        { 'en-US': 'Global Power Level:', 'zh-CN': '全局 Power 等级：', 'reuse': true },
         { 'en-US': '.', 'zh-CN': '。', 'reuse': true },
 
         { 'en-US': 'Required creep level:', 'zh-CN': 'creep 等级需求：', 'reuse': true },
@@ -145,14 +145,14 @@ const content: PageContent = {
         // FORTIFY
         {
             'en-US': 'Make a wall or rampart tile invulnerable to all creep attacks and powers.',
-            'zh-CN': '使一个墙或城墙地块免疫所有来自 creep 的攻击和超能效果。',
+            'zh-CN': '使一个墙或城墙地块免疫所有来自 creep 的攻击和 Power 效果。',
             'reuse': true
         },
 
         // OPERATE_FACTORY
         {
             'en-US': 'Set the level of the factory to the level of the power. This action is permanent, it cannot be undone, and another power level cannot be applied. Apply the same power again to renew its effect.',
-            'zh-CN': '将工厂等级设为该超能力的等级。该操作是永久性的，无法撤销，也不能再施加其他等级的该能力。再次施加同一能力可刷新其效果。',
+            'zh-CN': '将工厂等级设为该能力的等级。该操作是永久性的，无法撤销，也不能再施加其他等级的该能力。再次施加同一能力可刷新其效果。',
             'reuse': true
         },
 
@@ -164,7 +164,7 @@ const content: PageContent = {
         { 'en-US': 'mineral units in a deposit every 10 ticks.', 'zh-CN': '点矿物（沉积物中，每 10 tick）。', 'reuse': true },
 
         // OPERATE_POWER
-        { 'en-US': 'Increase power processing speed of a Power Spawn by', 'zh-CN': '使超能母巢的超能处理速度每 tick 提高 ', 'reuse': true },
+        { 'en-US': 'Increase power processing speed of a Power Spawn by', 'zh-CN': '使 Power Spawn 的 Power 处理速度每 tick 提高 ', 'reuse': true },
         { 'en-US': 'units per tick.', 'zh-CN': '点。', 'reuse': true },
 
         // DISRUPT_TERMINAL
@@ -185,7 +185,7 @@ const content: PageContent = {
 
         {
             'en-US': 'You cannot delete a Power Creep which is spawned in the world',
-            'zh-CN': '您不能删除一个已经生成的超能 creep。',
+            'zh-CN': '您不能删除一个已经生成的 Power Creep。',
             'reuse': true
         },
         { 'en-US': 'Ok', 'zh-CN': '确定', 'reuse': true },
@@ -198,17 +198,17 @@ const content: PageContent = {
         { 'en-US': 'for this creep?', 'zh-CN': ' 为该 creep 提升等级吗？', 'reuse': true },
         {
             'en-US': 'You can activate a 24-hour experimentation period to work on your Power Creeps builds without losing levels.                 During an experimentation period:',
-            'zh-CN': '开启 24 小时实验期后，您可以测试超能 creep 的配置而不会损失等级。实验期间：',
+            'zh-CN': '开启 24 小时实验期后，您可以测试 Power Creep 的配置而不会损失等级。实验期间：',
             'reuse': true
         },
         {
             'en-US': 'Power Creeps are deleted immediately without delay.',
-            'zh-CN': '超能 creep 可以被立刻删除，而不会启动删除倒计时。',
+            'zh-CN': 'Power Creep 可以被立刻删除，而不会启动删除倒计时。',
             'reuse': true
         },
         {
             'en-US': 'You don\'t lose Global Power Levels when you delete a Power Creep.',
-            'zh-CN': '删除超能 creep 时不会损失全局超能等级。',
+            'zh-CN': '删除 Power Creep 时不会损失全局 Power 等级。',
             'reuse': true
         },
         {
@@ -227,34 +227,34 @@ const content: PageContent = {
         { 'en-US': 'This creep will be deleted soon', 'zh-CN': '此 creep 即将被删除', 'reuse': true },
         { 'en-US': 'Cancel deletion', 'zh-CN': '取消删除', 'reuse': true },
         { 'en-US': 'You have reached the maximum creep level', 'zh-CN': '您已达到 creep 等级上限', 'reuse': true },
-        { 'en-US': 'You need to have a Power Spawn in the world.', 'zh-CN': '您需要在世界中拥有一座超能母巢。', 'reuse': true },
+        { 'en-US': 'You need to have a Power Spawn in the world.', 'zh-CN': '您需要在世界中拥有一座 Power Spawn。', 'reuse': true },
 
-        // 超能纪元宣传 / 删除确认 / 命名校验
-        { 'en-US': 'Jump into Power Era', 'zh-CN': '进入超能纪元', 'reuse': true },
-        { 'en-US': 'Power Era on Screeps has begun!', 'zh-CN': 'Screeps 的超能纪元已经开启！', 'reuse': true },
-        { 'en-US': 'The first Power Creep class is', 'zh-CN': '首个超能 creep 职业现已', 'reuse': true },
+        // Power 纪元宣传 / 删除确认 / 命名校验
+        { 'en-US': 'Jump into Power Era', 'zh-CN': '进入 Power 纪元', 'reuse': true },
+        { 'en-US': 'Power Era on Screeps has begun!', 'zh-CN': 'Screeps 的 Power 纪元已经开启！', 'reuse': true },
+        { 'en-US': 'The first Power Creep class is', 'zh-CN': '首个 Power Creep 职业现已', 'reuse': true },
         { 'en-US': 'available now: Operator', 'zh-CN': '开放：Operator', 'reuse': true },
         {
             'en-US': 'Upgrade your Global Power level to 3 immediately',
-            'zh-CN': '立即将全局超能等级提升至 3',
+            'zh-CN': '立即将全局 Power 等级提升至 3',
             'reuse': true
         },
         {
             'en-US': 'to spawn your first Power Creep!',
-            'zh-CN': '以生成您的第一个超能 creep！',
+            'zh-CN': '以生成您的第一个 Power Creep！',
             'reuse': true
         },
         { 'en-US': 'Read blog post', 'zh-CN': '阅读博客文章', 'reuse': true },
         {
             'en-US': 'Your Power Level should be less than 3.',
-            'zh-CN': '您的超能等级须低于 3。',
+            'zh-CN': '您的 Power 等级须低于 3。',
             'reuse': true
         },
         { 'en-US': 'The offer is limited:', 'zh-CN': '优惠限时：', 'reuse': true },
         { 'en-US': 'remaining.', 'zh-CN': '后结束。', 'reuse': true },
         {
             'en-US': 'Your account Global Power Level is not enough.',
-            'zh-CN': '您账户的全局超能等级不足。',
+            'zh-CN': '您账户的全局 Power 等级不足。',
             'reuse': true
         },
         {
@@ -263,7 +263,7 @@ const content: PageContent = {
             'reuse': true
         },
         { 'en-US': 'You will', 'zh-CN': '您将', 'reuse': true },
-        { 'en-US': 'lose 1 Power Level', 'zh-CN': '失去 1 点超能等级', 'reuse': true },
+        { 'en-US': 'lose 1 Power Level', 'zh-CN': '失去 1 点 Power 等级', 'reuse': true },
         { 'en-US': 'in your account!', 'zh-CN': '（账户内）！', 'reuse': true },
         {
             'en-US': /\d+ experimentation periods left/,

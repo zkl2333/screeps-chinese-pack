@@ -31,7 +31,7 @@ const content: PageContent = {
         },
         {
             'selector': 'a.__shards',
-            'zh-CN': (el: HTMLElement) => el.setAttribute('title', '切换镜面'),
+            'zh-CN': (el: HTMLElement) => el.setAttribute('title', '切换 Shard'),
             'reuse': true
         }
     ]

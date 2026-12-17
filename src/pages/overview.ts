@@ -35,14 +35,14 @@ const OVERVIEW_HEADER: MultipleMap = {
     'Energy<br>on creeps': '生产 creep 消耗的能量',
     'Creeps<br>produced': '生产的 creep 数',
     'Creeps<br>lost': '损失的 creep 数',
-    'Power<br>processed': '超能处理量'
+    'Power<br>processed': 'Power 处理量'
 }
 
 /**
  * 图表右上角的下拉框选项
  */
 const GRAPH_SELECT_LIST: MultipleMap = {
-    'Power processed': '超能处理量',
+    'Power processed': 'Power 处理量',
     'Control points': '控制点数',
     'Energy harvested': '能量采集量',
     'Energy spent on construction': '建造消耗的能量',
@@ -68,8 +68,8 @@ const content: PageContent = {
         { 'en-US': 'Overview', 'zh-CN': '总览' },
 
         { 'en-US': 'Global Control Level', 'zh-CN': '全局控制等级' },
-        { 'en-US': 'Global Power Level', 'zh-CN': '全局超能等级' },
-        { 'en-US': 'Manage Power Creeps', 'zh-CN': '管理超能 creep' },
+        { 'en-US': 'Global Power Level', 'zh-CN': '全局 Power 等级' },
+        { 'en-US': 'Manage Power Creeps', 'zh-CN': '管理 Power Creep' },
         { 'en-US': 'Stats Period', 'zh-CN': '统计时长', 'reuse': true },
         { 'en-US': 'Room', 'zh-CN': '房间', 'reuse': true },
         { 'en-US': /Rooms: \d+/, 'zh-CN': (text: string) => text.replace('Rooms:', '房间数：'), 'reuse': true },

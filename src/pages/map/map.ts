@@ -9,7 +9,7 @@ const GRAPH_SELECT_LIST: MultipleMap = {
     'Owner control level': '所有者的房间控制等级',
     'Claimable': '是否可被占领',
     'Minerals': '矿物类型',
-    'Power enabled': '超能启用状态',
+    'Power enabled': 'Power 启用状态',
     'Control points for the last 1 hour': '过去1小时控制点数增长',
     'Control points for the last 24 hours': '过去24小时控制点数增长',
     'Control points for the last 7 days': '过去7天控制点数增长',
@@ -28,9 +28,9 @@ const GRAPH_SELECT_LIST: MultipleMap = {
     'Creeps lost for the last 1 hour': '过去1小时的 creep 损失',
     'Creeps lost for the last 24 hours': '过去24小时的 creep 损失',
     'Creeps lost for the last 7 days': '过去7天的 creep 损失',
-    'Power processed for the last 1 hour': '过去 1 小时的超能处理量',
-    'Power processed for the last 24 hours': '过去 24 小时的超能处理量',
-    'Power processed for the last 7 days': '过去 7 天的超能处理量'
+    'Power processed for the last 1 hour': '过去 1 小时的 Power 处理量',
+    'Power processed for the last 24 hours': '过去 24 小时的 Power 处理量',
+    'Power processed for the last 7 days': '过去 7 天的 Power 处理量'
 }
 
 /**
@@ -88,13 +88,13 @@ const content: PageContent = {
         { 'en-US': 'Reservation:', 'zh-CN': '预订：', 'reuse': true },
         { 'en-US': 'Mineral:', 'zh-CN': '矿物类型：', 'reuse': true },
         { 'en-US': 'Density:', 'zh-CN': '储量：', 'reuse': true },
-        { 'en-US': 'Power enabled:', 'zh-CN': '已启用超能：', 'reuse': true },
+        { 'en-US': 'Power enabled:', 'zh-CN': '已启用 Power：', 'reuse': true },
         { 'en-US': 'Control points:', 'zh-CN': '控制点数增长：', 'reuse': true },
         { 'en-US': 'Energy harvested:', 'zh-CN': '能量采集量：', 'reuse': true },
         { 'en-US': 'Energy spent:', 'zh-CN': '能量消耗量：', 'reuse': true },
         { 'en-US': 'Body parts produced:', 'zh-CN': '身体部件生产数量：', 'reuse': true },
         { 'en-US': 'Body parts lost:', 'zh-CN': '身体部件损失数量：', 'reuse': true },
-        { 'en-US': 'Power processed:', 'zh-CN': '超能处理量：', 'reuse': true },
+        { 'en-US': 'Power processed:', 'zh-CN': 'Power 处理量：', 'reuse': true },
         // 未选择房间时
         { 'en-US': 'Welcome to the', 'zh-CN': '欢迎来到 ', 'reuse': true },
         { 'en-US': 'screeps world', 'zh-CN': 'SCREEPS 世界', 'reuse': true },

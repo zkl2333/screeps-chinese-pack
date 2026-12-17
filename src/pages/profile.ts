@@ -2,8 +2,8 @@ import { translateMultiple } from 'utils'
 import { getOverviewHeaderContent } from './overview'
 
 const PROFILE_SEASON_TITLE: MultipleMap = {
-    'POWER<br>POINTS': '超能点数',
-    'POWER<br>RANK': '超能排名',
+    'POWER<br>POINTS': 'Power 点数',
+    'POWER<br>RANK': 'Power 排名',
     'CONTROL<br>POINTS': '控制点数',
     'EXPANSION<br>RANK': '扩张排名'
 }

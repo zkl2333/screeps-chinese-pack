@@ -14,7 +14,7 @@ const TIP_CONTENT = {
     '塔可以透过墙和障碍物瞄准同房间中的任何对象。',
 
     'Power banks appear only in neutral rooms that divide living sectors on the map.':
-    '超能宝库只会出现在地图上分隔各个活跃分区的中立过道房间中。',
+    'Power Bank 只会出现在地图上分隔各个活跃分区的中立过道房间中。',
 
     'Modular architecture of a script will allow easy testing of individual functions in the simulator.':
     '脚本的模块化架构使得您可以在模拟器中轻松测试单个函数。',

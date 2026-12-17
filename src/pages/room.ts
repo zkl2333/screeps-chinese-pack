@@ -1,4 +1,5 @@
 import { dontTranslate, translateMultiple } from 'utils'
+import { getResourceTranslations, getStructureTranslations } from '@/utils/glossary'
 import getTips from './tips'
 
 const CONSTRUCT_NOTICE: MultipleMap = {
@@ -134,12 +135,11 @@ const content: PageContent = {
         { 'en-US': 'Regeneration in:', 'zh-CN': '再生倒计时：', 'reuse': true },
         { 'en-US': 'Learn more', 'zh-CN': '了解更多', 'reuse': true },
         { 'en-US': 'Build an extractor here to mine this mineral deposit.', 'zh-CN': '在此建造一座矿机，以开采该矿藏。', 'reuse': true },
-        { 'en-US': 'Amount:', 'zh-CN': '剩余量：', 'reuse': true },
 
         { 'en-US': 'Level:', 'zh-CN': '等级：', 'reuse': true },
         { 'en-US': 'Safe modes available:', 'zh-CN': '可用安全模式：', 'reuse': true },
         { 'en-US': 'Downgrade in:', 'zh-CN': '降级倒计时：', 'reuse': true },
-        { 'en-US': 'Power enabled:', 'zh-CN': '已启用超能：', 'reuse': true },
+        { 'en-US': 'Power enabled:', 'zh-CN': '已启用 Power：', 'reuse': true },
         { 'en-US': 'Activate safe mode', 'zh-CN': '激活安全模式', 'reuse': true },
         { 'en-US': 'This action will consume 1 available safe mode activation. Proceed?', 'zh-CN': '这将会消耗掉一次安全模式激活次数，确定继续？', 'reuse': true },
         { 'en-US': 'Unclaim', 'zh-CN': '取消占领', 'reuse': true },
@@ -203,7 +203,7 @@ const content: PageContent = {
         { 'en-US': 'Produces trade commodities.', 'zh-CN': '能够生产可交易商品。', 'reuse': true },
         { 'en-US': 'Spawns creeps using energy contained in the room spawns and extensions.', 'zh-CN': '使用房间内母巢与扩展储备的能量生产 creep。', 'reuse': true },
         { 'en-US': 'Provides visibility into a distant room from your script.', 'zh-CN': '能够使您的脚本获取远处一房间的视野。', 'reuse': true },
-        { 'en-US': 'Spawns power creeps with special unique powers.', 'zh-CN': '能够生产拥有特殊技能的超能 creep。', 'reuse': true },
+        { 'en-US': 'Spawns power creeps with special unique powers.', 'zh-CN': '能够生产拥有特殊技能的 Power Creep。', 'reuse': true },
         { 'en-US': 'Launches a nuke to a distant room dealing huge damage to the landing area.', 'zh-CN': '能够向远处一房间发射核弹，对命中区域造成巨大伤害。', 'reuse': true },
 
         // 右侧面板相关提示
@@ -222,7 +222,6 @@ const content: PageContent = {
             'reuse': true
         },
         // 建筑工地面板
-        { 'en-US': 'Construction Site', 'zh-CN': '建筑工地', 'reuse': true },
         { 'en-US': 'Structure:', 'zh-CN': '建筑：', 'reuse': true },
         { 'en-US': 'Progress:', 'zh-CN': '进度：', 'reuse': true },
         { 'en-US': 'Remove construction site', 'zh-CN': '移除建筑工地', 'reuse': true },
@@ -273,10 +272,8 @@ const content: PageContent = {
         },
 
         // 传送门面板
-        { 'en-US': 'Portal', 'zh-CN': '传送门', 'reuse': true },
-        { 'en-US': 'portal', 'zh-CN': '传送门', 'reuse': true },
-        { 'en-US': 'Inter-shard Portal', 'zh-CN': '跨镜面传送门', 'reuse': true },
-        { 'en-US': 'Intra-shard Portal', 'zh-CN': '镜面内传送门', 'reuse': true },
+        { 'en-US': 'Inter-shard Portal', 'zh-CN': '跨 Shard 传送门', 'reuse': true },
+        { 'en-US': 'Intra-shard Portal', 'zh-CN': 'Shard 内传送门', 'reuse': true },
         { 'en-US': 'Destination:', 'zh-CN': '目的地：', 'reuse': true },
 
 
@@ -302,12 +299,10 @@ const content: PageContent = {
         { 'en-US': 'Last cooldown:', 'zh-CN': '上一次采集冷却：', 'reuse': true },
 
         // powerbank
-        { 'en-US': 'Power:', 'zh-CN': '超能：', 'reuse': true },
+        { 'en-US': 'Power:', 'zh-CN': 'Power：', 'reuse': true },
         { 'en-US': 'This structure emits bright light and splashes of sparks.', 'zh-CN': '这个建筑散发着亮光，飞溅出火星。', 'reuse': true },
 
         // tombstone
-        { 'en-US': 'Tombstone', 'zh-CN': '墓碑', 'reuse': true },
-        { 'en-US': 'tombstone', 'zh-CN': '墓碑', 'reuse': true },
         { 'en-US': 'Death time:', 'zh-CN': '死亡时间：', 'reuse': true },
         // {
         //     'selector': 'div.ng-scope > div.ng-binding.ng-scope',
@@ -333,69 +328,15 @@ const content: PageContent = {
         { 'en-US': 'Store', 'zh-CN': '存储', 'reuse': true },
         { 'en-US': 'Empty', 'zh-CN': '空', 'reuse': true },
 
-        // 建筑/对象类型名：
+        // 建筑/对象类型名（统一来自 screeps-glossary）：
         // - 叠选 view-popup 使用原始 type（小写/camelCase），如 container、constructedWall
         // - 侧栏 aside-block heading 使用 Title Case（如 Factory、Power Spawn），CSS text-transform:uppercase 仅影响显示
-        // 匹配为精确字符串，必须同时覆盖两种形式
-        { 'en-US': 'spawn', 'zh-CN': '母巢', 'reuse': true },
-        { 'en-US': 'Spawn', 'zh-CN': '母巢', 'reuse': true },
-        { 'en-US': 'extension', 'zh-CN': '扩展', 'reuse': true },
-        { 'en-US': 'Extension', 'zh-CN': '扩展', 'reuse': true },
-        { 'en-US': 'road', 'zh-CN': '道路', 'reuse': true },
-        { 'en-US': 'Road', 'zh-CN': '道路', 'reuse': true },
-        { 'en-US': 'constructedWall', 'zh-CN': '建筑墙壁', 'reuse': true },
-        { 'en-US': 'Constructed Wall', 'zh-CN': '建筑墙壁', 'reuse': true },
-        { 'en-US': 'rampart', 'zh-CN': '城墙', 'reuse': true },
-        { 'en-US': 'Rampart', 'zh-CN': '城墙', 'reuse': true },
-        { 'en-US': 'container', 'zh-CN': '容器', 'reuse': true },
-        { 'en-US': 'Container', 'zh-CN': '容器', 'reuse': true },
-        { 'en-US': 'storage', 'zh-CN': '仓库', 'reuse': true },
-        { 'en-US': 'Storage', 'zh-CN': '仓库', 'reuse': true },
-        { 'en-US': 'tower', 'zh-CN': '塔', 'reuse': true },
-        { 'en-US': 'Tower', 'zh-CN': '塔', 'reuse': true },
-        // Link 按术语表保留英文
-        { 'en-US': 'link', 'zh-CN': 'Link', 'reuse': true },
-        { 'en-US': 'Link', 'zh-CN': 'Link', 'reuse': true },
-        { 'en-US': 'extractor', 'zh-CN': '矿机', 'reuse': true },
-        { 'en-US': 'Extractor', 'zh-CN': '矿机', 'reuse': true },
-        { 'en-US': 'lab', 'zh-CN': '实验室', 'reuse': true },
-        { 'en-US': 'Lab', 'zh-CN': '实验室', 'reuse': true },
-        { 'en-US': 'terminal', 'zh-CN': '终端', 'reuse': true },
-        { 'en-US': 'Terminal', 'zh-CN': '终端', 'reuse': true },
-        { 'en-US': 'observer', 'zh-CN': '观察者', 'reuse': true },
-        { 'en-US': 'Observer', 'zh-CN': '观察者', 'reuse': true },
-        { 'en-US': 'powerSpawn', 'zh-CN': '超能母巢', 'reuse': true },
-        { 'en-US': 'Power Spawn', 'zh-CN': '超能母巢', 'reuse': true },
-        { 'en-US': 'powerBank', 'zh-CN': '超能宝库', 'reuse': true },
-        { 'en-US': 'Power Bank', 'zh-CN': '超能宝库', 'reuse': true },
-        { 'en-US': 'nuker', 'zh-CN': '核弹发射井', 'reuse': true },
-        { 'en-US': 'Nuker', 'zh-CN': '核弹发射井', 'reuse': true },
-        { 'en-US': 'factory', 'zh-CN': '工厂', 'reuse': true },
-        { 'en-US': 'Factory', 'zh-CN': '工厂', 'reuse': true },
-        { 'en-US': 'controller', 'zh-CN': '控制器', 'reuse': true },
-        { 'en-US': 'Room Controller', 'zh-CN': '房间控制器', 'reuse': true },
-        { 'en-US': 'source', 'zh-CN': '能量源', 'reuse': true },
-        { 'en-US': 'Source', 'zh-CN': '能量源', 'reuse': true },
-        { 'en-US': 'mineral', 'zh-CN': '矿物', 'reuse': true },
-        { 'en-US': 'Mineral', 'zh-CN': '矿物', 'reuse': true },
-        { 'en-US': 'deposit', 'zh-CN': '沉积物', 'reuse': true },
-        { 'en-US': 'Deposit', 'zh-CN': '沉积物', 'reuse': true },
-        { 'en-US': 'flag', 'zh-CN': '旗帜', 'reuse': true },
-        { 'en-US': 'Flag', 'zh-CN': '旗帜', 'reuse': true },
-        { 'en-US': 'ruin', 'zh-CN': '废墟', 'reuse': true },
-        { 'en-US': 'Ruin', 'zh-CN': '废墟', 'reuse': true },
-        { 'en-US': 'keeperLair', 'zh-CN': '守卫巢穴', 'reuse': true },
-        { 'en-US': 'Source Keeper Lair', 'zh-CN': '守卫巢穴', 'reuse': true },
-        { 'en-US': 'invaderCore', 'zh-CN': '入侵核心', 'reuse': true },
-        { 'en-US': 'Invader Core', 'zh-CN': '入侵核心', 'reuse': true },
-        { 'en-US': 'constructionSite', 'zh-CN': '建筑工地', 'reuse': true },
-        { 'en-US': 'nuke', 'zh-CN': '核弹', 'reuse': true },
-        { 'en-US': 'Nuke', 'zh-CN': '核弹', 'reuse': true },
-        { 'en-US': 'powerCreep', 'zh-CN': '超能 creep', 'reuse': true },
-        { 'en-US': 'Power Creep', 'zh-CN': '超能 creep', 'reuse': true },
+        ...getStructureTranslations(),
         // energy 在 view-popup 中显示为 resource；侧栏 heading 为 Resource
         { 'en-US': 'resource', 'zh-CN': '资源', 'reuse': true },
         { 'en-US': 'Resource', 'zh-CN': '资源', 'reuse': true },
+        // 资源与商品（来自 screeps-glossary）
+        ...getResourceTranslations(),
 
         // ===== 2026-08 从 build.min.js 补充 =====
 
@@ -415,7 +356,7 @@ const content: PageContent = {
         { 'en-US': 'This room is not available for settlement yet. Please choose another room.', 'zh-CN': '该房间暂不开放定居，请选择其他房间。', 'reuse': true },
         { 'en-US': 'You cannot create more than 10,000 flags.', 'zh-CN': '旗帜数量不能超过 10,000 个。', 'reuse': true },
         { 'en-US': 'RCL not enough', 'zh-CN': '房间控制等级不足', 'reuse': true },
-        { 'en-US': "You don't have access to claim rooms on this shard.", 'zh-CN': '您没有权限在该镜面上占领房间。', 'reuse': true },
+        { 'en-US': "You don't have access to claim rooms on this shard.", 'zh-CN': '您没有权限在该 Shard 上占领房间。', 'reuse': true },
         { 'en-US': "You don't have access to spawn in this season world.", 'zh-CN': '您没有权限在此赛季世界中放置母巢。', 'reuse': true },
         { 'en-US': 'You must own or reserve this room to generate invaders.', 'zh-CN': '您必须拥有或预订该房间，才能生成入侵者。', 'reuse': true },
         {
