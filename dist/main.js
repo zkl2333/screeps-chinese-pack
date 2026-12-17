@@ -618,13 +618,13 @@
         'Energy<br>on creeps': '生产 creep 消耗的能量',
         'Creeps<br>produced': '生产的 creep 数',
         'Creeps<br>lost': '损失的 creep 数',
-        'Power<br>processed': '超能处理量'
+        'Power<br>processed': 'Power 处理量'
     };
     /**
      * 图表右上角的下拉框选项
      */
     const GRAPH_SELECT_LIST = {
-        'Power processed': '超能处理量',
+        'Power processed': 'Power 处理量',
         'Control points': '控制点数',
         'Energy harvested': '能量采集量',
         'Energy spent on construction': '建造消耗的能量',
@@ -647,8 +647,8 @@
         content: [
             { 'en-US': 'Overview', 'zh-CN': '总览' },
             { 'en-US': 'Global Control Level', 'zh-CN': '全局控制等级' },
-            { 'en-US': 'Global Power Level', 'zh-CN': '全局超能等级' },
-            { 'en-US': 'Manage Power Creeps', 'zh-CN': '管理超能 creep' },
+            { 'en-US': 'Global Power Level', 'zh-CN': '全局 Power 等级' },
+            { 'en-US': 'Manage Power Creeps', 'zh-CN': '管理 Power Creep' },
             { 'en-US': 'Stats Period', 'zh-CN': '统计时长', 'reuse': true },
             { 'en-US': 'Room', 'zh-CN': '房间', 'reuse': true },
             { 'en-US': /Rooms: \d+/, 'zh-CN': (text) => text.replace('Rooms:', '房间数：'), 'reuse': true },
@@ -878,7 +878,7 @@
                 'reuse': true
             },
             { 'en-US': 'Unlock CPU in PTR activated', 'zh-CN': '公共测试服 CPU 解锁已激活', 'reuse': true },
-            { 'en-US': 'Your Global Power Level has been upgraded!', 'zh-CN': '您的全局超能等级已提升！', 'reuse': true },
+            { 'en-US': 'Your Global Power Level has been upgraded!', 'zh-CN': '您的全局 Power 等级已提升！', 'reuse': true },
             {
                 'en-US': /^No rank in .+$/,
                 'zh-CN': (text) => translateNoRank(text),
@@ -950,12 +950,1052 @@
         ]
     };
 
+    var resources = {
+    	energy: {
+    		en: "Energy",
+    		zhHans: "能量",
+    		category: "base"
+    	},
+    	power: {
+    		en: "Power",
+    		zhHans: "Power",
+    		category: "base"
+    	},
+    	ops: {
+    		en: "Ops",
+    		zhHans: "Ops",
+    		category: "base"
+    	},
+    	H: {
+    		en: "Hydrogen (H)",
+    		zhHans: "氢 (Hydrogen)",
+    		shortZh: "氢",
+    		category: "mineral"
+    	},
+    	O: {
+    		en: "Oxygen (O)",
+    		zhHans: "氧 (Oxygen)",
+    		shortZh: "氧",
+    		category: "mineral"
+    	},
+    	U: {
+    		en: "Utrium (U)",
+    		zhHans: "Utrium (U)",
+    		shortZh: "Utrium",
+    		category: "mineral"
+    	},
+    	L: {
+    		en: "Lemergium (L)",
+    		zhHans: "Lemergium (L)",
+    		shortZh: "Lemergium",
+    		category: "mineral"
+    	},
+    	K: {
+    		en: "Keanium (K)",
+    		zhHans: "Keanium (K)",
+    		shortZh: "Keanium",
+    		category: "mineral"
+    	},
+    	Z: {
+    		en: "Zynthium (Z)",
+    		zhHans: "Zynthium (Z)",
+    		shortZh: "Zynthium",
+    		category: "mineral"
+    	},
+    	X: {
+    		en: "Catalyst (X)",
+    		zhHans: "催化剂 (Catalyst)",
+    		shortZh: "催化剂",
+    		category: "mineral"
+    	},
+    	G: {
+    		en: "Ghodium (G)",
+    		zhHans: "Ghodium (G)",
+    		shortZh: "Ghodium",
+    		category: "mineral"
+    	},
+    	token: {
+    		en: "Subscription Token",
+    		zhHans: "Subscription Token",
+    		shortZh: "Token",
+    		category: "account"
+    	},
+    	pixel: {
+    		en: "Pixel",
+    		zhHans: "Pixel",
+    		category: "account"
+    	},
+    	cpuUnlock: {
+    		en: "CPU Unlock",
+    		zhHans: "CPU 解锁卡",
+    		shortZh: "CPU 解锁",
+    		category: "account"
+    	},
+    	accessKey: {
+    		en: "Access Key",
+    		zhHans: "Access Key",
+    		category: "account"
+    	},
+    	OH: {
+    		en: "Hydroxide (OH)",
+    		zhHans: "氢氧根 (OH)",
+    		shortZh: "OH",
+    		category: "compound"
+    	},
+    	ZK: {
+    		en: "Zynthium Keanite (ZK)",
+    		zhHans: "ZK 合剂 (Zynthium Keanite)",
+    		shortZh: "ZK",
+    		category: "compound"
+    	},
+    	UL: {
+    		en: "Utrium Lemergite (UL)",
+    		zhHans: "UL 合剂 (Utrium Lemergite)",
+    		shortZh: "UL",
+    		category: "compound"
+    	},
+    	UH: {
+    		en: "T1 Attack Boost",
+    		zhHans: "T1 攻击强化",
+    		shortZh: "T1 攻击",
+    		category: "compound"
+    	},
+    	UO: {
+    		en: "T1 Harvest Boost",
+    		zhHans: "T1 采集强化",
+    		shortZh: "T1 采集",
+    		category: "compound"
+    	},
+    	KH: {
+    		en: "T1 Carry Boost",
+    		zhHans: "T1 运载强化",
+    		shortZh: "T1 运载",
+    		category: "compound"
+    	},
+    	KO: {
+    		en: "T1 Ranged Boost",
+    		zhHans: "T1 远程强化",
+    		shortZh: "T1 远程",
+    		category: "compound"
+    	},
+    	LH: {
+    		en: "T1 Build/Repair Boost",
+    		zhHans: "T1 建造/维修强化",
+    		shortZh: "T1 建造",
+    		category: "compound"
+    	},
+    	LO: {
+    		en: "T1 Heal Boost",
+    		zhHans: "T1 治疗强化",
+    		shortZh: "T1 治疗",
+    		category: "compound"
+    	},
+    	ZH: {
+    		en: "T1 Dismantle Boost",
+    		zhHans: "T1 拆除强化",
+    		shortZh: "T1 拆除",
+    		category: "compound"
+    	},
+    	ZO: {
+    		en: "T1 Move Boost",
+    		zhHans: "T1 移动强化",
+    		shortZh: "T1 移动",
+    		category: "compound"
+    	},
+    	GH: {
+    		en: "T1 Upgrade Boost",
+    		zhHans: "T1 升级强化",
+    		shortZh: "T1 升级",
+    		category: "compound"
+    	},
+    	GO: {
+    		en: "T1 Tough Boost",
+    		zhHans: "T1 减伤强化",
+    		shortZh: "T1 减伤",
+    		category: "compound"
+    	},
+    	UH2O: {
+    		en: "T2 Attack Boost",
+    		zhHans: "T2 攻击强化",
+    		shortZh: "T2 攻击",
+    		category: "compound"
+    	},
+    	UHO2: {
+    		en: "T2 Harvest Boost",
+    		zhHans: "T2 采集强化",
+    		shortZh: "T2 采集",
+    		category: "compound"
+    	},
+    	KH2O: {
+    		en: "T2 Carry Boost",
+    		zhHans: "T2 运载强化",
+    		shortZh: "T2 运载",
+    		category: "compound"
+    	},
+    	KHO2: {
+    		en: "T2 Ranged Boost",
+    		zhHans: "T2 远程强化",
+    		shortZh: "T2 远程",
+    		category: "compound"
+    	},
+    	LH2O: {
+    		en: "T2 Build/Repair Boost",
+    		zhHans: "T2 建造/维修强化",
+    		shortZh: "T2 建造",
+    		category: "compound"
+    	},
+    	LHO2: {
+    		en: "T2 Heal Boost",
+    		zhHans: "T2 治疗强化",
+    		shortZh: "T2 治疗",
+    		category: "compound"
+    	},
+    	ZH2O: {
+    		en: "T2 Dismantle Boost",
+    		zhHans: "T2 拆除强化",
+    		shortZh: "T2 拆除",
+    		category: "compound"
+    	},
+    	ZHO2: {
+    		en: "T2 Move Boost",
+    		zhHans: "T2 移动强化",
+    		shortZh: "T2 移动",
+    		category: "compound"
+    	},
+    	GH2O: {
+    		en: "T2 Upgrade Boost",
+    		zhHans: "T2 升级强化",
+    		shortZh: "T2 升级",
+    		category: "compound"
+    	},
+    	GHO2: {
+    		en: "T2 Tough Boost",
+    		zhHans: "T2 减伤强化",
+    		shortZh: "T2 减伤",
+    		category: "compound"
+    	},
+    	XUH2O: {
+    		en: "T3 Attack Boost",
+    		zhHans: "T3 攻击强化",
+    		shortZh: "T3 攻击",
+    		category: "compound"
+    	},
+    	XUHO2: {
+    		en: "T3 Harvest Boost",
+    		zhHans: "T3 采集强化",
+    		shortZh: "T3 采集",
+    		category: "compound"
+    	},
+    	XKH2O: {
+    		en: "T3 Carry Boost",
+    		zhHans: "T3 运载强化",
+    		shortZh: "T3 运载",
+    		category: "compound"
+    	},
+    	XKHO2: {
+    		en: "T3 Ranged Boost",
+    		zhHans: "T3 远程强化",
+    		shortZh: "T3 远程",
+    		category: "compound"
+    	},
+    	XLH2O: {
+    		en: "T3 Build/Repair Boost",
+    		zhHans: "T3 建造/维修强化",
+    		shortZh: "T3 建造",
+    		category: "compound"
+    	},
+    	XLHO2: {
+    		en: "T3 Heal Boost",
+    		zhHans: "T3 治疗强化",
+    		shortZh: "T3 治疗",
+    		category: "compound"
+    	},
+    	XZH2O: {
+    		en: "T3 Dismantle Boost",
+    		zhHans: "T3 拆除强化",
+    		shortZh: "T3 拆除",
+    		category: "compound"
+    	},
+    	XZHO2: {
+    		en: "T3 Move Boost",
+    		zhHans: "T3 移动强化",
+    		shortZh: "T3 移动",
+    		category: "compound"
+    	},
+    	XGH2O: {
+    		en: "T3 Upgrade Boost",
+    		zhHans: "T3 升级强化",
+    		shortZh: "T3 升级",
+    		category: "compound"
+    	},
+    	XGHO2: {
+    		en: "T3 Tough Boost",
+    		zhHans: "T3 减伤强化",
+    		shortZh: "T3 减伤",
+    		category: "compound"
+    	},
+    	utrium_bar: {
+    		en: "Utrium Bar",
+    		zhHans: "压缩 U 棒 (Utrium Bar)",
+    		shortZh: "压缩 U",
+    		category: "compressed"
+    	},
+    	lemergium_bar: {
+    		en: "Lemergium Bar",
+    		zhHans: "压缩 L 棒 (Lemergium Bar)",
+    		shortZh: "压缩 L",
+    		category: "compressed"
+    	},
+    	zynthium_bar: {
+    		en: "Zynthium Bar",
+    		zhHans: "压缩 Z 棒 (Zynthium Bar)",
+    		shortZh: "压缩 Z",
+    		category: "compressed"
+    	},
+    	keanium_bar: {
+    		en: "Keanium Bar",
+    		zhHans: "压缩 K 棒 (Keanium Bar)",
+    		shortZh: "压缩 K",
+    		category: "compressed"
+    	},
+    	ghodium_melt: {
+    		en: "Ghodium Melt",
+    		zhHans: "熔融 G (Ghodium Melt)",
+    		shortZh: "熔融 G",
+    		category: "compressed"
+    	},
+    	oxidant: {
+    		en: "Oxidant",
+    		zhHans: "氧化剂",
+    		category: "compressed"
+    	},
+    	reductant: {
+    		en: "Reductant",
+    		zhHans: "还原剂",
+    		category: "compressed"
+    	},
+    	purifier: {
+    		en: "Purifier",
+    		zhHans: "提纯剂",
+    		category: "compressed"
+    	},
+    	battery: {
+    		en: "Battery",
+    		zhHans: "电池",
+    		category: "compressed"
+    	},
+    	metal: {
+    		en: "Metal",
+    		zhHans: "金属 (Metal)",
+    		shortZh: "金属",
+    		category: "deposit"
+    	},
+    	biomass: {
+    		en: "Biomass",
+    		zhHans: "生物质 (Biomass)",
+    		shortZh: "生物质",
+    		category: "deposit"
+    	},
+    	silicon: {
+    		en: "Silicon",
+    		zhHans: "硅 (Silicon)",
+    		shortZh: "硅",
+    		category: "deposit"
+    	},
+    	mist: {
+    		en: "Mist",
+    		zhHans: "薄雾 (Mist)",
+    		shortZh: "薄雾",
+    		category: "deposit"
+    	},
+    	composite: {
+    		en: "Composite",
+    		zhHans: "复合材料",
+    		category: "commodity"
+    	},
+    	crystal: {
+    		en: "Crystal",
+    		zhHans: "晶体",
+    		category: "commodity"
+    	},
+    	liquid: {
+    		en: "Liquid",
+    		zhHans: "液态核心",
+    		category: "commodity"
+    	},
+    	wire: {
+    		en: "Wire",
+    		zhHans: "导线 (Wire)",
+    		shortZh: "导线",
+    		category: "commodity"
+    	},
+    	"switch": {
+    		en: "Switch",
+    		zhHans: "开关 (Switch)",
+    		shortZh: "开关",
+    		category: "commodity"
+    	},
+    	transistor: {
+    		en: "Transistor",
+    		zhHans: "晶体管",
+    		category: "commodity"
+    	},
+    	microchip: {
+    		en: "Microchip",
+    		zhHans: "微芯片",
+    		category: "commodity"
+    	},
+    	circuit: {
+    		en: "Circuit",
+    		zhHans: "电路板",
+    		category: "commodity"
+    	},
+    	device: {
+    		en: "Device",
+    		zhHans: "精密设备",
+    		category: "commodity"
+    	},
+    	alloy: {
+    		en: "Alloy",
+    		zhHans: "合金 (Alloy)",
+    		shortZh: "合金",
+    		category: "commodity"
+    	},
+    	tube: {
+    		en: "Tube",
+    		zhHans: "导管 (Tube)",
+    		shortZh: "导管",
+    		category: "commodity"
+    	},
+    	fixtures: {
+    		en: "Fixtures",
+    		zhHans: "固定件 (Fixtures)",
+    		shortZh: "固定件",
+    		category: "commodity"
+    	},
+    	frame: {
+    		en: "Frame",
+    		zhHans: "框架 (Frame)",
+    		shortZh: "框架",
+    		category: "commodity"
+    	},
+    	hydraulics: {
+    		en: "Hydraulics",
+    		zhHans: "液压件",
+    		category: "commodity"
+    	},
+    	machine: {
+    		en: "Machine",
+    		zhHans: "机械装置",
+    		category: "commodity"
+    	},
+    	cell: {
+    		en: "Cell",
+    		zhHans: "细胞 (Cell)",
+    		shortZh: "细胞",
+    		category: "commodity"
+    	},
+    	phlegm: {
+    		en: "Phlegm",
+    		zhHans: "黏液 (Phlegm)",
+    		shortZh: "黏液",
+    		category: "commodity"
+    	},
+    	tissue: {
+    		en: "Tissue",
+    		zhHans: "组织 (Tissue)",
+    		shortZh: "组织",
+    		category: "commodity"
+    	},
+    	muscle: {
+    		en: "Muscle",
+    		zhHans: "肌肉 (Muscle)",
+    		shortZh: "肌肉",
+    		category: "commodity"
+    	},
+    	organoid: {
+    		en: "Organoid",
+    		zhHans: "类器官",
+    		category: "commodity"
+    	},
+    	organism: {
+    		en: "Organism",
+    		zhHans: "有机体",
+    		category: "commodity"
+    	},
+    	condensate: {
+    		en: "Condensate",
+    		zhHans: "冷凝液",
+    		category: "commodity"
+    	},
+    	concentrate: {
+    		en: "Concentrate",
+    		zhHans: "浓缩液",
+    		category: "commodity"
+    	},
+    	extract: {
+    		en: "Extract",
+    		zhHans: "萃取液",
+    		category: "commodity"
+    	},
+    	spirit: {
+    		en: "Spirit",
+    		zhHans: "精粹 (Spirit)",
+    		shortZh: "精粹",
+    		category: "commodity"
+    	},
+    	emanation: {
+    		en: "Emanation",
+    		zhHans: "流溢 (Emanation)",
+    		shortZh: "流溢",
+    		category: "commodity"
+    	},
+    	essence: {
+    		en: "Essence",
+    		zhHans: "本源 (Essence)",
+    		shortZh: "本源",
+    		category: "commodity"
+    	}
+    };
+    var structures = {
+    	spawn: {
+    		en: "Spawn",
+    		zhHans: "母巢",
+    		category: "structure"
+    	},
+    	extension: {
+    		en: "Extension",
+    		zhHans: "扩展",
+    		category: "structure"
+    	},
+    	road: {
+    		en: "Road",
+    		zhHans: "道路",
+    		category: "structure"
+    	},
+    	container: {
+    		en: "Container",
+    		zhHans: "容器",
+    		category: "structure"
+    	},
+    	storage: {
+    		en: "Storage",
+    		zhHans: "仓库",
+    		category: "structure"
+    	},
+    	tower: {
+    		en: "Tower",
+    		zhHans: "塔",
+    		category: "structure"
+    	},
+    	rampart: {
+    		en: "Rampart",
+    		zhHans: "城墙",
+    		category: "structure"
+    	},
+    	constructedWall: {
+    		en: "Constructed Wall",
+    		zhHans: "建筑墙壁",
+    		category: "structure"
+    	},
+    	link: {
+    		en: "Link",
+    		zhHans: "Link",
+    		category: "structure"
+    	},
+    	extractor: {
+    		en: "Extractor",
+    		zhHans: "矿机",
+    		category: "structure"
+    	},
+    	lab: {
+    		en: "Lab",
+    		zhHans: "实验室",
+    		category: "structure"
+    	},
+    	terminal: {
+    		en: "Terminal",
+    		zhHans: "终端",
+    		category: "structure"
+    	},
+    	observer: {
+    		en: "Observer",
+    		zhHans: "观察者",
+    		category: "structure"
+    	},
+    	factory: {
+    		en: "Factory",
+    		zhHans: "工厂",
+    		category: "structure"
+    	},
+    	powerSpawn: {
+    		en: "Power Spawn",
+    		zhHans: "Power Spawn",
+    		category: "structure"
+    	},
+    	nuker: {
+    		en: "Nuker",
+    		zhHans: "核弹发射井",
+    		category: "structure"
+    	},
+    	controller: {
+    		en: "Controller",
+    		zhHans: "控制器",
+    		category: "natural"
+    	},
+    	source: {
+    		en: "Source",
+    		zhHans: "能量源",
+    		category: "natural"
+    	},
+    	mineral: {
+    		en: "Mineral",
+    		zhHans: "矿物",
+    		category: "natural"
+    	},
+    	deposit: {
+    		en: "Deposit",
+    		zhHans: "沉积物",
+    		category: "natural"
+    	},
+    	powerBank: {
+    		en: "Power Bank",
+    		zhHans: "Power Bank",
+    		category: "natural"
+    	},
+    	portal: {
+    		en: "Portal",
+    		zhHans: "传送门",
+    		category: "natural"
+    	},
+    	keeperLair: {
+    		en: "Keeper Lair",
+    		zhHans: "守卫巢穴",
+    		category: "npc"
+    	},
+    	invaderCore: {
+    		en: "Invader Core",
+    		zhHans: "入侵核心",
+    		category: "npc"
+    	},
+    	terminalNode: {
+    		en: "Terminal Node",
+    		zhHans: "终端节点",
+    		category: "roomObject"
+    	},
+    	nuke: {
+    		en: "Nuke",
+    		zhHans: "核弹",
+    		category: "roomObject"
+    	},
+    	constructionSite: {
+    		en: "Construction Site",
+    		zhHans: "建筑工地",
+    		shortZh: "工地",
+    		category: "roomObject"
+    	},
+    	tombstone: {
+    		en: "Tombstone",
+    		zhHans: "墓碑",
+    		category: "roomObject"
+    	},
+    	ruin: {
+    		en: "Ruin",
+    		zhHans: "废墟",
+    		category: "roomObject"
+    	},
+    	flag: {
+    		en: "Flag",
+    		zhHans: "旗帜",
+    		category: "roomObject"
+    	},
+    	creep: {
+    		en: "Creep",
+    		zhHans: "creep",
+    		category: "roomObject"
+    	},
+    	powerCreep: {
+    		en: "Power Creep",
+    		zhHans: "Power Creep",
+    		category: "roomObject"
+    	},
+    	energy: {
+    		en: "Dropped Energy",
+    		zhHans: "掉落能量",
+    		category: "roomObject"
+    	},
+    	resource: {
+    		en: "Dropped Resource",
+    		zhHans: "掉落资源",
+    		category: "roomObject"
+    	}
+    };
+    var powers = {
+    	operator: {
+    		en: "Operator",
+    		zhHans: "操作员",
+    		category: "class"
+    	},
+    	PWR_GENERATE_OPS: {
+    		id: 1,
+    		en: "Generate Ops",
+    		zhHans: "生成 ops",
+    		category: "economy"
+    	},
+    	PWR_OPERATE_SPAWN: {
+    		id: 2,
+    		en: "Operate Spawn",
+    		zhHans: "强化母巢",
+    		category: "economy"
+    	},
+    	PWR_OPERATE_TOWER: {
+    		id: 3,
+    		en: "Operate Tower",
+    		zhHans: "强化塔",
+    		category: "defense"
+    	},
+    	PWR_OPERATE_STORAGE: {
+    		id: 4,
+    		en: "Operate Storage",
+    		zhHans: "扩容仓库",
+    		category: "logistics"
+    	},
+    	PWR_OPERATE_LAB: {
+    		id: 5,
+    		en: "Operate Lab",
+    		zhHans: "加速实验室",
+    		category: "economy"
+    	},
+    	PWR_OPERATE_EXTENSION: {
+    		id: 6,
+    		en: "Operate Extension",
+    		zhHans: "充能扩展",
+    		category: "logistics"
+    	},
+    	PWR_OPERATE_OBSERVER: {
+    		id: 7,
+    		en: "Operate Observer",
+    		zhHans: "强化观察者",
+    		category: "logistics"
+    	},
+    	PWR_OPERATE_TERMINAL: {
+    		id: 8,
+    		en: "Operate Terminal",
+    		zhHans: "强化终端",
+    		category: "logistics"
+    	},
+    	PWR_DISRUPT_SPAWN: {
+    		id: 9,
+    		en: "Disrupt Spawn",
+    		zhHans: "干扰敌方母巢",
+    		category: "offense"
+    	},
+    	PWR_DISRUPT_TOWER: {
+    		id: 10,
+    		en: "Disrupt Tower",
+    		zhHans: "干扰敌方塔",
+    		category: "offense"
+    	},
+    	PWR_DISRUPT_SOURCE: {
+    		id: 11,
+    		en: "Disrupt Source",
+    		zhHans: "冻结能量源",
+    		category: "offense"
+    	},
+    	PWR_SHIELD: {
+    		id: 12,
+    		en: "Shield",
+    		zhHans: "能量护盾",
+    		category: "defense"
+    	},
+    	PWR_REGEN_SOURCE: {
+    		id: 13,
+    		en: "Regen Source",
+    		zhHans: "能量源再生",
+    		category: "economy"
+    	},
+    	PWR_REGEN_MINERAL: {
+    		id: 14,
+    		en: "Regen Mineral",
+    		zhHans: "矿物再生",
+    		category: "economy"
+    	},
+    	PWR_DISRUPT_TERMINAL: {
+    		id: 15,
+    		en: "Disrupt Terminal",
+    		zhHans: "封锁敌方终端",
+    		category: "offense"
+    	},
+    	PWR_OPERATE_POWER: {
+    		id: 16,
+    		en: "Operate Power",
+    		zhHans: "强化 Power Spawn",
+    		category: "economy"
+    	},
+    	PWR_FORTIFY: {
+    		id: 17,
+    		en: "Fortify",
+    		zhHans: "绝对加固",
+    		category: "defense"
+    	},
+    	PWR_OPERATE_CONTROLLER: {
+    		id: 18,
+    		en: "Operate Controller",
+    		zhHans: "强化控制器",
+    		category: "economy"
+    	},
+    	PWR_OPERATE_FACTORY: {
+    		id: 19,
+    		en: "Operate Factory",
+    		zhHans: "赋能工厂",
+    		category: "economy"
+    	}
+    };
+    var terms = {
+    	shard: {
+    		en: "Shard",
+    		zhHans: "Shard"
+    	},
+    	cpu: {
+    		en: "CPU",
+    		zhHans: "CPU"
+    	},
+    	bucket: {
+    		en: "Bucket",
+    		zhHans: "CPU Bucket",
+    		shortZh: "桶"
+    	},
+    	gcl: {
+    		en: "Global Control Level (GCL)",
+    		zhHans: "全局控制等级 (GCL)",
+    		shortZh: "GCL"
+    	},
+    	gpl: {
+    		en: "Global Power Level (GPL)",
+    		zhHans: "全局 Power 等级 (GPL)",
+    		shortZh: "GPL"
+    	},
+    	rcl: {
+    		en: "Room Control Level (RCL)",
+    		zhHans: "控制器等级 (RCL)",
+    		shortZh: "RCL"
+    	},
+    	credits: {
+    		en: "Credits",
+    		zhHans: "信用点"
+    	},
+    	ttl: {
+    		en: "Time to Live (TTL)",
+    		zhHans: "剩余寿命",
+    		shortZh: "TTL"
+    	},
+    	safeMode: {
+    		en: "Safe Mode",
+    		zhHans: "安全模式"
+    	},
+    	segment: {
+    		en: "Segment",
+    		zhHans: "存储段 (Segment)",
+    		shortZh: "Segment"
+    	},
+    	room: {
+    		en: "Room",
+    		zhHans: "房间"
+    	},
+    	creep: {
+    		en: "Creep",
+    		zhHans: "creep"
+    	},
+    	powerCreep: {
+    		en: "Power Creep",
+    		zhHans: "Power Creep"
+    	},
+    	flag: {
+    		en: "Flag",
+    		zhHans: "旗帜"
+    	},
+    	constructionSite: {
+    		en: "Construction Site",
+    		zhHans: "建筑工地",
+    		shortZh: "工地"
+    	},
+    	tick: {
+    		en: "Tick",
+    		zhHans: "Tick"
+    	},
+    	memory: {
+    		en: "Memory",
+    		zhHans: "内存 (Memory)",
+    		shortZh: "Memory"
+    	},
+    	bodyPart: {
+    		en: "Body Part",
+    		zhHans: "身体部件",
+    		shortZh: "部件"
+    	},
+    	fatigue: {
+    		en: "Fatigue",
+    		zhHans: "疲劳"
+    	},
+    	hits: {
+    		en: "Hits",
+    		zhHans: "耐久",
+    		shortZh: "血量"
+    	},
+    	highway: {
+    		en: "Highway",
+    		zhHans: "高速公路"
+    	},
+    	sourceKeeperRoom: {
+    		en: "Keeper Room (SK)",
+    		zhHans: "守卫房 (SK)",
+    		shortZh: "SK"
+    	},
+    	centerPortal: {
+    		en: "Center Portal",
+    		zhHans: "中心传送门"
+    	},
+    	noviceArea: {
+    		en: "Novice Area",
+    		zhHans: "新手区"
+    	},
+    	respawnArea: {
+    		en: "Respawn Area",
+    		zhHans: "重生区"
+    	},
+    	stronghold: {
+    		en: "Stronghold",
+    		zhHans: "要塞"
+    	},
+    	terrainPlain: {
+    		en: "Plain",
+    		zhHans: "平地"
+    	},
+    	terrainSwamp: {
+    		en: "Swamp",
+    		zhHans: "沼泽"
+    	},
+    	terrainWall: {
+    		en: "Natural Wall",
+    		zhHans: "天然墙壁",
+    		shortZh: "自然墙"
+    	},
+    	reservation: {
+    		en: "Reservation",
+    		zhHans: "预订"
+    	},
+    	roomVisual: {
+    		en: "RoomVisual",
+    		zhHans: "房间视觉效果 (RoomVisual)",
+    		shortZh: "RoomVisual"
+    	},
+    	mapVisual: {
+    		en: "Map Visuals",
+    		zhHans: "地图视觉效果",
+    		shortZh: "MapVisual"
+    	},
+    	boost: {
+    		en: "Boost",
+    		zhHans: "强化"
+    	},
+    	marketFee: {
+    		en: "Order Fee",
+    		zhHans: "挂单手续费",
+    		shortZh: "手续费"
+    	},
+    	freight: {
+    		en: "Freight",
+    		zhHans: "能量路费",
+    		shortZh: "路费"
+    	}
+    };
+    var glossary = {
+    	resources: resources,
+    	structures: structures,
+    	powers: powers,
+    	terms: terms
+    };
+
+    var resources$1 = glossary.resources;
+    var structures$1 = glossary.structures;
+
+    /**
+     * 在房间面板中与资源/普通文案冲突，不作为通用建筑 code 匹配的键：
+     * - energy：Store 与房间面板中是基础资源「能量」，而非 Dropped Energy
+     * - resource：room.ts 中保留为「资源」（view-popup 与侧栏 heading 均有使用）
+     */
+    const SKIP_STRUCTURE_CODES = new Set(['energy', 'resource']);
+    /**
+     * 会污染全局普通文本的资源短码（单字母矿物由 category === 'mineral' 排除）
+     */
+    const UNSAFE_RESOURCE_CODES = new Set(['energy', 'power', 'ops', 'token', 'pixel']);
+    const toTranslationContents = function (entries) {
+        return Array.from(entries, ([from, to]) => ({
+            'en-US': from,
+            'zh-CN': to,
+            'reuse': true
+        }));
+    };
+    /**
+     * 去掉词条中面向双语对照的尾部英文括号标注，保留网页端简洁译名
+     */
+    const formatResourceZh = function (entry) {
+        return entry.zhHans.replace(/\s*\([^)]+\)$/, '');
+    };
+    /**
+     * 从 screeps-glossary 派生建筑与房间对象词条（包含 code、英文名及网页端特例别名）
+     */
+    const getStructureTranslations = function () {
+        const entries = new Map();
+        Object.entries(structures$1).forEach(([code, entry]) => {
+            if (!entry)
+                return;
+            if (!SKIP_STRUCTURE_CODES.has(code) && !entries.has(code)) {
+                entries.set(code, entry.zhHans);
+            }
+            if (!entries.has(entry.en)) {
+                entries.set(entry.en, entry.zhHans);
+            }
+        });
+        // 网页端侧栏与面板使用的特例展示名
+        if (!entries.has('Room Controller'))
+            entries.set('Room Controller', '房间控制器');
+        if (!entries.has('Source Keeper Lair')) {
+            entries.set('Source Keeper Lair', structures$1.keeperLair.zhHans);
+        }
+        return toTranslationContents(entries);
+    };
+    /**
+     * 从 screeps-glossary 派生市场与房间容器资源/商品词条（避开单字母矿码与短通用词）
+     */
+    const getResourceTranslations = function () {
+        const entries = new Map();
+        Object.entries(resources$1).forEach(([code, entry]) => {
+            if (!entry)
+                return;
+            const zh = formatResourceZh(entry);
+            if (!entries.has(entry.en)) {
+                entries.set(entry.en, zh);
+            }
+            if (entry.category === 'mineral') {
+                const mineralName = entry.en.replace(/\s*\([A-Z]\)$/, '');
+                if (!entries.has(mineralName))
+                    entries.set(mineralName, zh);
+                return;
+            }
+            if (!UNSAFE_RESOURCE_CODES.has(code) && !entries.has(code)) {
+                entries.set(code, zh);
+            }
+        });
+        return toTranslationContents(entries);
+    };
+
     const TIP_CONTENT = {
         'Inscreasing the <code>reusePath</code> option in the <code>Creep.moveTo</code> method helps saving CPU.': '提高 <code>Creep.moveTo</code> 方法中的 <code>reusePath</code> 参数有助于节省 CPU。',
         'Set up a grunt task to write scripts on your local machine and commit them to Screeps.': '设置一个 grunt（或者 rollup）任务来在本地编辑您的代码并将其提交到 Screeps。',
         'Each game action has a constant cost of 0.2 CPU.': '每个会影响游戏世界的动作都有 0.2 CPU 的固定成本。',
         'Towers can aim at any object in a room even through walls and obstacles.': '塔可以透过墙和障碍物瞄准同房间中的任何对象。',
-        'Power banks appear only in neutral rooms that divide living sectors on the map.': '超能宝库只会出现在地图上分隔各个活跃分区的中立过道房间中。',
+        'Power banks appear only in neutral rooms that divide living sectors on the map.': 'Power Bank 只会出现在地图上分隔各个活跃分区的中立过道房间中。',
         'Modular architecture of a script will allow easy testing of individual functions in the simulator.': '脚本的模块化架构使得您可以在模拟器中轻松测试单个函数。',
         'Test various game scenarios in the simulator in order to be prepared for surprises.': '在模拟器中测试各种游戏场景，以应对随时可能发生的意外。',
         'Sources in neutral rooms have reduced capacity. Reserve or claim the room to restore it to full capacity.': '中立房间中能量源的容量较低。预订（reserve）或占领（claim）房间可以使其恢复到最大容量。',
@@ -1178,11 +2218,10 @@
             { 'en-US': 'Regeneration in:', 'zh-CN': '再生倒计时：', 'reuse': true },
             { 'en-US': 'Learn more', 'zh-CN': '了解更多', 'reuse': true },
             { 'en-US': 'Build an extractor here to mine this mineral deposit.', 'zh-CN': '在此建造一座矿机，以开采该矿藏。', 'reuse': true },
-            { 'en-US': 'Amount:', 'zh-CN': '剩余量：', 'reuse': true },
             { 'en-US': 'Level:', 'zh-CN': '等级：', 'reuse': true },
             { 'en-US': 'Safe modes available:', 'zh-CN': '可用安全模式：', 'reuse': true },
             { 'en-US': 'Downgrade in:', 'zh-CN': '降级倒计时：', 'reuse': true },
-            { 'en-US': 'Power enabled:', 'zh-CN': '已启用超能：', 'reuse': true },
+            { 'en-US': 'Power enabled:', 'zh-CN': '已启用 Power：', 'reuse': true },
             { 'en-US': 'Activate safe mode', 'zh-CN': '激活安全模式', 'reuse': true },
             { 'en-US': 'This action will consume 1 available safe mode activation. Proceed?', 'zh-CN': '这将会消耗掉一次安全模式激活次数，确定继续？', 'reuse': true },
             { 'en-US': 'Unclaim', 'zh-CN': '取消占领', 'reuse': true },
@@ -1245,7 +2284,7 @@
             { 'en-US': 'Produces trade commodities.', 'zh-CN': '能够生产可交易商品。', 'reuse': true },
             { 'en-US': 'Spawns creeps using energy contained in the room spawns and extensions.', 'zh-CN': '使用房间内母巢与扩展储备的能量生产 creep。', 'reuse': true },
             { 'en-US': 'Provides visibility into a distant room from your script.', 'zh-CN': '能够使您的脚本获取远处一房间的视野。', 'reuse': true },
-            { 'en-US': 'Spawns power creeps with special unique powers.', 'zh-CN': '能够生产拥有特殊技能的超能 creep。', 'reuse': true },
+            { 'en-US': 'Spawns power creeps with special unique powers.', 'zh-CN': '能够生产拥有特殊技能的 Power Creep。', 'reuse': true },
             { 'en-US': 'Launches a nuke to a distant room dealing huge damage to the landing area.', 'zh-CN': '能够向远处一房间发射核弹，对命中区域造成巨大伤害。', 'reuse': true },
             // 右侧面板相关提示
             {
@@ -1263,7 +2302,6 @@
                 'reuse': true
             },
             // 建筑工地面板
-            { 'en-US': 'Construction Site', 'zh-CN': '建筑工地', 'reuse': true },
             { 'en-US': 'Structure:', 'zh-CN': '建筑：', 'reuse': true },
             { 'en-US': 'Progress:', 'zh-CN': '进度：', 'reuse': true },
             { 'en-US': 'Remove construction site', 'zh-CN': '移除建筑工地', 'reuse': true },
@@ -1309,10 +2347,8 @@
                 'reuse': true
             },
             // 传送门面板
-            { 'en-US': 'Portal', 'zh-CN': '传送门', 'reuse': true },
-            { 'en-US': 'portal', 'zh-CN': '传送门', 'reuse': true },
-            { 'en-US': 'Inter-shard Portal', 'zh-CN': '跨镜面传送门', 'reuse': true },
-            { 'en-US': 'Intra-shard Portal', 'zh-CN': '镜面内传送门', 'reuse': true },
+            { 'en-US': 'Inter-shard Portal', 'zh-CN': '跨 Shard 传送门', 'reuse': true },
+            { 'en-US': 'Intra-shard Portal', 'zh-CN': 'Shard 内传送门', 'reuse': true },
             { 'en-US': 'Destination:', 'zh-CN': '目的地：', 'reuse': true },
             // controller
             { 'en-US': 'Reserved:', 'zh-CN': '预订：', 'reuse': true },
@@ -1331,11 +2367,9 @@
             { 'en-US': 'Deposit:', 'zh-CN': '沉积物：', 'reuse': true },
             { 'en-US': 'Last cooldown:', 'zh-CN': '上一次采集冷却：', 'reuse': true },
             // powerbank
-            { 'en-US': 'Power:', 'zh-CN': '超能：', 'reuse': true },
+            { 'en-US': 'Power:', 'zh-CN': 'Power：', 'reuse': true },
             { 'en-US': 'This structure emits bright light and splashes of sparks.', 'zh-CN': '这个建筑散发着亮光，飞溅出火星。', 'reuse': true },
             // tombstone
-            { 'en-US': 'Tombstone', 'zh-CN': '墓碑', 'reuse': true },
-            { 'en-US': 'tombstone', 'zh-CN': '墓碑', 'reuse': true },
             { 'en-US': 'Death time:', 'zh-CN': '死亡时间：', 'reuse': true },
             // {
             //     'selector': 'div.ng-scope > div.ng-binding.ng-scope',
@@ -1358,69 +2392,15 @@
             // 对象面板 Store 标签 / 空状态
             { 'en-US': 'Store', 'zh-CN': '存储', 'reuse': true },
             { 'en-US': 'Empty', 'zh-CN': '空', 'reuse': true },
-            // 建筑/对象类型名：
+            // 建筑/对象类型名（统一来自 screeps-glossary）：
             // - 叠选 view-popup 使用原始 type（小写/camelCase），如 container、constructedWall
             // - 侧栏 aside-block heading 使用 Title Case（如 Factory、Power Spawn），CSS text-transform:uppercase 仅影响显示
-            // 匹配为精确字符串，必须同时覆盖两种形式
-            { 'en-US': 'spawn', 'zh-CN': '母巢', 'reuse': true },
-            { 'en-US': 'Spawn', 'zh-CN': '母巢', 'reuse': true },
-            { 'en-US': 'extension', 'zh-CN': '扩展', 'reuse': true },
-            { 'en-US': 'Extension', 'zh-CN': '扩展', 'reuse': true },
-            { 'en-US': 'road', 'zh-CN': '道路', 'reuse': true },
-            { 'en-US': 'Road', 'zh-CN': '道路', 'reuse': true },
-            { 'en-US': 'constructedWall', 'zh-CN': '建筑墙壁', 'reuse': true },
-            { 'en-US': 'Constructed Wall', 'zh-CN': '建筑墙壁', 'reuse': true },
-            { 'en-US': 'rampart', 'zh-CN': '城墙', 'reuse': true },
-            { 'en-US': 'Rampart', 'zh-CN': '城墙', 'reuse': true },
-            { 'en-US': 'container', 'zh-CN': '容器', 'reuse': true },
-            { 'en-US': 'Container', 'zh-CN': '容器', 'reuse': true },
-            { 'en-US': 'storage', 'zh-CN': '仓库', 'reuse': true },
-            { 'en-US': 'Storage', 'zh-CN': '仓库', 'reuse': true },
-            { 'en-US': 'tower', 'zh-CN': '塔', 'reuse': true },
-            { 'en-US': 'Tower', 'zh-CN': '塔', 'reuse': true },
-            // Link 按术语表保留英文
-            { 'en-US': 'link', 'zh-CN': 'Link', 'reuse': true },
-            { 'en-US': 'Link', 'zh-CN': 'Link', 'reuse': true },
-            { 'en-US': 'extractor', 'zh-CN': '矿机', 'reuse': true },
-            { 'en-US': 'Extractor', 'zh-CN': '矿机', 'reuse': true },
-            { 'en-US': 'lab', 'zh-CN': '实验室', 'reuse': true },
-            { 'en-US': 'Lab', 'zh-CN': '实验室', 'reuse': true },
-            { 'en-US': 'terminal', 'zh-CN': '终端', 'reuse': true },
-            { 'en-US': 'Terminal', 'zh-CN': '终端', 'reuse': true },
-            { 'en-US': 'observer', 'zh-CN': '观察者', 'reuse': true },
-            { 'en-US': 'Observer', 'zh-CN': '观察者', 'reuse': true },
-            { 'en-US': 'powerSpawn', 'zh-CN': '超能母巢', 'reuse': true },
-            { 'en-US': 'Power Spawn', 'zh-CN': '超能母巢', 'reuse': true },
-            { 'en-US': 'powerBank', 'zh-CN': '超能宝库', 'reuse': true },
-            { 'en-US': 'Power Bank', 'zh-CN': '超能宝库', 'reuse': true },
-            { 'en-US': 'nuker', 'zh-CN': '核弹发射井', 'reuse': true },
-            { 'en-US': 'Nuker', 'zh-CN': '核弹发射井', 'reuse': true },
-            { 'en-US': 'factory', 'zh-CN': '工厂', 'reuse': true },
-            { 'en-US': 'Factory', 'zh-CN': '工厂', 'reuse': true },
-            { 'en-US': 'controller', 'zh-CN': '控制器', 'reuse': true },
-            { 'en-US': 'Room Controller', 'zh-CN': '房间控制器', 'reuse': true },
-            { 'en-US': 'source', 'zh-CN': '能量源', 'reuse': true },
-            { 'en-US': 'Source', 'zh-CN': '能量源', 'reuse': true },
-            { 'en-US': 'mineral', 'zh-CN': '矿物', 'reuse': true },
-            { 'en-US': 'Mineral', 'zh-CN': '矿物', 'reuse': true },
-            { 'en-US': 'deposit', 'zh-CN': '沉积物', 'reuse': true },
-            { 'en-US': 'Deposit', 'zh-CN': '沉积物', 'reuse': true },
-            { 'en-US': 'flag', 'zh-CN': '旗帜', 'reuse': true },
-            { 'en-US': 'Flag', 'zh-CN': '旗帜', 'reuse': true },
-            { 'en-US': 'ruin', 'zh-CN': '废墟', 'reuse': true },
-            { 'en-US': 'Ruin', 'zh-CN': '废墟', 'reuse': true },
-            { 'en-US': 'keeperLair', 'zh-CN': '守卫巢穴', 'reuse': true },
-            { 'en-US': 'Source Keeper Lair', 'zh-CN': '守卫巢穴', 'reuse': true },
-            { 'en-US': 'invaderCore', 'zh-CN': '入侵核心', 'reuse': true },
-            { 'en-US': 'Invader Core', 'zh-CN': '入侵核心', 'reuse': true },
-            { 'en-US': 'constructionSite', 'zh-CN': '建筑工地', 'reuse': true },
-            { 'en-US': 'nuke', 'zh-CN': '核弹', 'reuse': true },
-            { 'en-US': 'Nuke', 'zh-CN': '核弹', 'reuse': true },
-            { 'en-US': 'powerCreep', 'zh-CN': '超能 creep', 'reuse': true },
-            { 'en-US': 'Power Creep', 'zh-CN': '超能 creep', 'reuse': true },
+            ...getStructureTranslations(),
             // energy 在 view-popup 中显示为 resource；侧栏 heading 为 Resource
             { 'en-US': 'resource', 'zh-CN': '资源', 'reuse': true },
             { 'en-US': 'Resource', 'zh-CN': '资源', 'reuse': true },
+            // 资源与商品（来自 screeps-glossary）
+            ...getResourceTranslations(),
             // ===== 2026-08 从 build.min.js 补充 =====
             // 新手引导 / 放置 spawn
             { 'en-US': 'Go to Novice Area', 'zh-CN': '前往新手区', 'reuse': true },
@@ -1437,7 +2417,7 @@
             { 'en-US': 'This room is not available for settlement yet. Please choose another room.', 'zh-CN': '该房间暂不开放定居，请选择其他房间。', 'reuse': true },
             { 'en-US': 'You cannot create more than 10,000 flags.', 'zh-CN': '旗帜数量不能超过 10,000 个。', 'reuse': true },
             { 'en-US': 'RCL not enough', 'zh-CN': '房间控制等级不足', 'reuse': true },
-            { 'en-US': "You don't have access to claim rooms on this shard.", 'zh-CN': '您没有权限在该镜面上占领房间。', 'reuse': true },
+            { 'en-US': "You don't have access to claim rooms on this shard.", 'zh-CN': '您没有权限在该 Shard 上占领房间。', 'reuse': true },
             { 'en-US': "You don't have access to spawn in this season world.", 'zh-CN': '您没有权限在此赛季世界中放置母巢。', 'reuse': true },
             { 'en-US': 'You must own or reserve this room to generate invaders.', 'zh-CN': '您必须拥有或预订该房间，才能生成入侵者。', 'reuse': true },
             {
@@ -2046,8 +3026,8 @@
         hashs: ['#!/overview/power', '#!/power-promo'],
         content: [
             // 无 Power Creep 时
-            { 'en-US': 'You have no Power Creeps yet.', 'zh-CN': '您还没有超能 creep。' },
-            { 'en-US': 'You need 1 free Power Level in your account to create a new Power Creep.', 'zh-CN': '您需要一个账户内空余的超能等级来创建新的超能 creep。' },
+            { 'en-US': 'You have no Power Creeps yet.', 'zh-CN': '您还没有 Power Creep。' },
+            { 'en-US': 'You need 1 free Power Level in your account to create a new Power Creep.', 'zh-CN': '您需要一个账户内空余的 Power 等级来创建新的 Power Creep。' },
             { 'en-US': 'Upgrade', 'zh-CN': '升级' },
             { 'en-US': 'Back', 'zh-CN': '返回', 'reuse': true },
             { 'en-US': 'Create creep', 'zh-CN': '创建 creep' },
@@ -2059,7 +3039,7 @@
             },
             {
                 'en-US': 'This power creep is not very useful on its own, but it’s a team player. It influences and affects regular creeps, both friendly and hostile.',
-                'zh-CN': '这种超能 creep 单独作战并不突出，但擅长团队配合，能影响友方和敌方的普通 creep。',
+                'zh-CN': '这种 Power Creep 单独作战并不突出，但擅长团队配合，能影响友方和敌方的普通 creep。',
                 'reuse': true
             },
             {
@@ -2069,7 +3049,7 @@
             },
             { 'en-US': '(Under development)', 'zh-CN': '（开发中）', 'reuse': true },
             { 'en-US': 'Learn more', 'zh-CN': '了解更多' },
-            { 'en-US': 'Global Power Level:', 'zh-CN': '全局超能等级：', 'reuse': true },
+            { 'en-US': 'Global Power Level:', 'zh-CN': '全局 Power 等级：', 'reuse': true },
             { 'en-US': '.', 'zh-CN': '。', 'reuse': true },
             { 'en-US': 'Required creep level:', 'zh-CN': 'creep 等级需求：', 'reuse': true },
             { 'en-US': 'Required level', 'zh-CN': '等级需求', 'reuse': true },
@@ -2153,13 +3133,13 @@
             // FORTIFY
             {
                 'en-US': 'Make a wall or rampart tile invulnerable to all creep attacks and powers.',
-                'zh-CN': '使一个墙或城墙地块免疫所有来自 creep 的攻击和超能效果。',
+                'zh-CN': '使一个墙或城墙地块免疫所有来自 creep 的攻击和 Power 效果。',
                 'reuse': true
             },
             // OPERATE_FACTORY
             {
                 'en-US': 'Set the level of the factory to the level of the power. This action is permanent, it cannot be undone, and another power level cannot be applied. Apply the same power again to renew its effect.',
-                'zh-CN': '将工厂等级设为该超能力的等级。该操作是永久性的，无法撤销，也不能再施加其他等级的该能力。再次施加同一能力可刷新其效果。',
+                'zh-CN': '将工厂等级设为该能力的等级。该操作是永久性的，无法撤销，也不能再施加其他等级的该能力。再次施加同一能力可刷新其效果。',
                 'reuse': true
             },
             // REGEN_SOURCE
@@ -2168,7 +3148,7 @@
             // REGEN_MINERAL
             { 'en-US': 'mineral units in a deposit every 10 ticks.', 'zh-CN': '点矿物（沉积物中，每 10 tick）。', 'reuse': true },
             // OPERATE_POWER
-            { 'en-US': 'Increase power processing speed of a Power Spawn by', 'zh-CN': '使超能母巢的超能处理速度每 tick 提高 ', 'reuse': true },
+            { 'en-US': 'Increase power processing speed of a Power Spawn by', 'zh-CN': '使 Power Spawn 的 Power 处理速度每 tick 提高 ', 'reuse': true },
             { 'en-US': 'units per tick.', 'zh-CN': '点。', 'reuse': true },
             // DISRUPT_TERMINAL
             { 'en-US': 'Block withdrawing resources from the terminal.', 'zh-CN': '阻止从终端中取出资源。', 'reuse': true },
@@ -2185,7 +3165,7 @@
             changeElementClassName('._actions > ._upgrade', '_upgrade', '_upgrade-cn'),
             {
                 'en-US': 'You cannot delete a Power Creep which is spawned in the world',
-                'zh-CN': '您不能删除一个已经生成的超能 creep。',
+                'zh-CN': '您不能删除一个已经生成的 Power Creep。',
                 'reuse': true
             },
             { 'en-US': 'Ok', 'zh-CN': '确定', 'reuse': true },
@@ -2198,17 +3178,17 @@
             { 'en-US': 'for this creep?', 'zh-CN': ' 为该 creep 提升等级吗？', 'reuse': true },
             {
                 'en-US': 'You can activate a 24-hour experimentation period to work on your Power Creeps builds without losing levels.                 During an experimentation period:',
-                'zh-CN': '开启 24 小时实验期后，您可以测试超能 creep 的配置而不会损失等级。实验期间：',
+                'zh-CN': '开启 24 小时实验期后，您可以测试 Power Creep 的配置而不会损失等级。实验期间：',
                 'reuse': true
             },
             {
                 'en-US': 'Power Creeps are deleted immediately without delay.',
-                'zh-CN': '超能 creep 可以被立刻删除，而不会启动删除倒计时。',
+                'zh-CN': 'Power Creep 可以被立刻删除，而不会启动删除倒计时。',
                 'reuse': true
             },
             {
                 'en-US': 'You don\'t lose Global Power Levels when you delete a Power Creep.',
-                'zh-CN': '删除超能 creep 时不会损失全局超能等级。',
+                'zh-CN': '删除 Power Creep 时不会损失全局 Power 等级。',
                 'reuse': true
             },
             {
@@ -2227,33 +3207,33 @@
             { 'en-US': 'This creep will be deleted soon', 'zh-CN': '此 creep 即将被删除', 'reuse': true },
             { 'en-US': 'Cancel deletion', 'zh-CN': '取消删除', 'reuse': true },
             { 'en-US': 'You have reached the maximum creep level', 'zh-CN': '您已达到 creep 等级上限', 'reuse': true },
-            { 'en-US': 'You need to have a Power Spawn in the world.', 'zh-CN': '您需要在世界中拥有一座超能母巢。', 'reuse': true },
-            // 超能纪元宣传 / 删除确认 / 命名校验
-            { 'en-US': 'Jump into Power Era', 'zh-CN': '进入超能纪元', 'reuse': true },
-            { 'en-US': 'Power Era on Screeps has begun!', 'zh-CN': 'Screeps 的超能纪元已经开启！', 'reuse': true },
-            { 'en-US': 'The first Power Creep class is', 'zh-CN': '首个超能 creep 职业现已', 'reuse': true },
+            { 'en-US': 'You need to have a Power Spawn in the world.', 'zh-CN': '您需要在世界中拥有一座 Power Spawn。', 'reuse': true },
+            // Power 纪元宣传 / 删除确认 / 命名校验
+            { 'en-US': 'Jump into Power Era', 'zh-CN': '进入 Power 纪元', 'reuse': true },
+            { 'en-US': 'Power Era on Screeps has begun!', 'zh-CN': 'Screeps 的 Power 纪元已经开启！', 'reuse': true },
+            { 'en-US': 'The first Power Creep class is', 'zh-CN': '首个 Power Creep 职业现已', 'reuse': true },
             { 'en-US': 'available now: Operator', 'zh-CN': '开放：Operator', 'reuse': true },
             {
                 'en-US': 'Upgrade your Global Power level to 3 immediately',
-                'zh-CN': '立即将全局超能等级提升至 3',
+                'zh-CN': '立即将全局 Power 等级提升至 3',
                 'reuse': true
             },
             {
                 'en-US': 'to spawn your first Power Creep!',
-                'zh-CN': '以生成您的第一个超能 creep！',
+                'zh-CN': '以生成您的第一个 Power Creep！',
                 'reuse': true
             },
             { 'en-US': 'Read blog post', 'zh-CN': '阅读博客文章', 'reuse': true },
             {
                 'en-US': 'Your Power Level should be less than 3.',
-                'zh-CN': '您的超能等级须低于 3。',
+                'zh-CN': '您的 Power 等级须低于 3。',
                 'reuse': true
             },
             { 'en-US': 'The offer is limited:', 'zh-CN': '优惠限时：', 'reuse': true },
             { 'en-US': 'remaining.', 'zh-CN': '后结束。', 'reuse': true },
             {
                 'en-US': 'Your account Global Power Level is not enough.',
-                'zh-CN': '您账户的全局超能等级不足。',
+                'zh-CN': '您账户的全局 Power 等级不足。',
                 'reuse': true
             },
             {
@@ -2262,7 +3242,7 @@
                 'reuse': true
             },
             { 'en-US': 'You will', 'zh-CN': '您将', 'reuse': true },
-            { 'en-US': 'lose 1 Power Level', 'zh-CN': '失去 1 点超能等级', 'reuse': true },
+            { 'en-US': 'lose 1 Power Level', 'zh-CN': '失去 1 点 Power 等级', 'reuse': true },
             { 'en-US': 'in your account!', 'zh-CN': '（账户内）！', 'reuse': true },
             {
                 'en-US': /\d+ experimentation periods left/,
@@ -2324,7 +3304,9 @@
             { 'en-US': 'You have no orders', 'zh-CN': '您还没有订单', 'reuse': true },
             { 'en-US': 'Create an order using the', 'zh-CN': '创建订单请参考', 'reuse': true },
             { 'en-US': 'Market API.', 'zh-CN': '市场 API。', 'reuse': true },
-            { 'en-US': 'Create order', 'zh-CN': '创建订单', 'reuse': true }
+            { 'en-US': 'Create order', 'zh-CN': '创建订单', 'reuse': true },
+            // 资源与商品名称（来自 screeps-glossary）
+            ...getResourceTranslations()
         ]
     };
 
@@ -2406,7 +3388,7 @@
             { 'en-US': 'Expand all', 'zh-CN': '展开全部' },
             { 'en-US': 'Refresh', 'zh-CN': '刷新' },
             { 'en-US': 'Date', 'zh-CN': '成交时间', 'reuse': true },
-            { 'en-US': 'Shard', 'zh-CN': '镜面', 'reuse': true },
+            { 'en-US': 'Shard', 'zh-CN': 'Shard', 'reuse': true },
             { 'en-US': 'Tick', 'zh-CN': 'tick', 'reuse': true },
             { 'en-US': 'Change', 'zh-CN': '余额变动', 'reuse': true },
             { 'en-US': 'Balance', 'zh-CN': '余额', 'reuse': true },
@@ -2868,8 +3850,8 @@
     };
 
     const PROFILE_SEASON_TITLE = {
-        'POWER<br>POINTS': '超能点数',
-        'POWER<br>RANK': '超能排名',
+        'POWER<br>POINTS': 'Power 点数',
+        'POWER<br>RANK': 'Power 排名',
         'CONTROL<br>POINTS': '控制点数',
         'EXPANSION<br>RANK': '扩张排名'
     };
@@ -2904,16 +3886,16 @@
             { 'en-US': 'Rank', 'zh-CN': '排名' },
             { 'en-US': 'Player', 'zh-CN': '玩家' },
             { 'en-US': 'Control points', 'zh-CN': '控制点数' },
-            { 'en-US': 'Power points', 'zh-CN': '超能点数' },
+            { 'en-US': 'Power points', 'zh-CN': 'Power 点数' },
             { 'en-US': 'Expansion Rank', 'zh-CN': '扩张排行榜' },
-            { 'en-US': 'Power Rank', 'zh-CN': '超能排行榜' },
+            { 'en-US': 'Power Rank', 'zh-CN': 'Power 排行榜' },
             {
                 'en-US': 'The leaderboard of players expansion during a month. You earn rating points for upgrading any of your Controllers.',
                 'zh-CN': '本排行统计了玩家在本月的扩张程度。您可以通过升级任何属于您的控制器来获得排名积分。'
             },
             {
                 'en-US': 'The leaderboard of power gained during a month. You earn rating points for processing power in your Power Spawns.',
-                'zh-CN': '本排行统计了玩家本月获得的超能。您可以通过在超能母巢中处理超能来获得排名积分。'
+                'zh-CN': '本排行统计了玩家本月获得的 Power。您可以通过在 Power Spawn 中处理 Power 来获得排名积分。'
             },
             {
                 'en-US': 'In the end of the month, your rank is reset.',
@@ -3375,15 +4357,15 @@
     const content$s = {
         hashs: ['#!/shards', '#!/shards2'],
         content: [
-            { 'en-US': 'Shards', 'zh-CN': '镜面' },
+            { 'en-US': 'Shards', 'zh-CN': 'Shard' },
             {
                 'selector': '._back',
                 'zh-CN': (el) => {
                     el.setAttribute('content', '选择世界');
                 }
             },
-            { 'en-US': 'World shards are isolated from each other and run your code separately.', 'zh-CN': '各个世界镜面彼此独立，并分别运行您的代码。' },
-            { 'en-US': 'Your creeps can travel between them using special portals.', 'zh-CN': '您的 creep 可通过特殊传送门在不同镜面之间穿行。' },
+            { 'en-US': 'World shards are isolated from each other and run your code separately.', 'zh-CN': '各个世界 Shard 彼此独立，并分别运行您的代码。' },
+            { 'en-US': 'Your creeps can travel between them using special portals.', 'zh-CN': '您的 creep 可通过特殊传送门在不同 Shard 之间穿行。' },
             { 'en-US': 'Learn more', 'zh-CN': '了解更多' },
             { 'en-US': 'claimable rooms', 'zh-CN': '可占领房间', 'reuse': true },
             { 'en-US': 'active players', 'zh-CN': '活跃玩家', 'reuse': true },
@@ -3396,13 +4378,13 @@
             { 'en-US': 'Save CPU', 'zh-CN': '保存 CPU 分配' },
             { 'en-US': 'Cancel', 'zh-CN': '取消' },
             // 分配确认提示
-            { 'en-US': 'You\'re going to re-assign your CPU to the following shards:', 'zh-CN': '您将把 CPU 重新分配给以下镜面：', 'reuse': true },
+            { 'en-US': 'You\'re going to re-assign your CPU to the following shards:', 'zh-CN': '您将把 CPU 重新分配给以下 Shard：', 'reuse': true },
             { 'en-US': 'You will not be able to change these settings in the next', 'zh-CN': '在接下来的 ', 'reuse': true },
             { 'en-US': /hours/, 'zh-CN': (text) => text.replace('hours', '小时里您将无法再次编辑该配置'), 'reuse': true },
             { 'en-US': 'Do you want to proceed?', 'zh-CN': '确定要继续吗？', 'reuse': true },
             { 'en-US': 'Ok', 'zh-CN': '确定', 'reuse': true },
             { 'en-US': 'Cancel', 'zh-CN': '取消', 'reuse': true },
-            { 'en-US': 'You have exceeded shard CPU limit', 'zh-CN': '已超出该镜面的 CPU 上限', 'reuse': true }
+            { 'en-US': 'You have exceeded shard CPU limit', 'zh-CN': '已超出该 Shard 的 CPU 上限', 'reuse': true }
         ]
     };
 
@@ -3414,7 +4396,7 @@
         'Owner control level': '所有者的房间控制等级',
         'Claimable': '是否可被占领',
         'Minerals': '矿物类型',
-        'Power enabled': '超能启用状态',
+        'Power enabled': 'Power 启用状态',
         'Control points for the last 1 hour': '过去1小时控制点数增长',
         'Control points for the last 24 hours': '过去24小时控制点数增长',
         'Control points for the last 7 days': '过去7天控制点数增长',
@@ -3433,9 +4415,9 @@
         'Creeps lost for the last 1 hour': '过去1小时的 creep 损失',
         'Creeps lost for the last 24 hours': '过去24小时的 creep 损失',
         'Creeps lost for the last 7 days': '过去7天的 creep 损失',
-        'Power processed for the last 1 hour': '过去 1 小时的超能处理量',
-        'Power processed for the last 24 hours': '过去 24 小时的超能处理量',
-        'Power processed for the last 7 days': '过去 7 天的超能处理量'
+        'Power processed for the last 1 hour': '过去 1 小时的 Power 处理量',
+        'Power processed for the last 24 hours': '过去 24 小时的 Power 处理量',
+        'Power processed for the last 7 days': '过去 7 天的 Power 处理量'
     };
     /**
      * 旧版本地图
@@ -3488,13 +4470,13 @@
             { 'en-US': 'Reservation:', 'zh-CN': '预订：', 'reuse': true },
             { 'en-US': 'Mineral:', 'zh-CN': '矿物类型：', 'reuse': true },
             { 'en-US': 'Density:', 'zh-CN': '储量：', 'reuse': true },
-            { 'en-US': 'Power enabled:', 'zh-CN': '已启用超能：', 'reuse': true },
+            { 'en-US': 'Power enabled:', 'zh-CN': '已启用 Power：', 'reuse': true },
             { 'en-US': 'Control points:', 'zh-CN': '控制点数增长：', 'reuse': true },
             { 'en-US': 'Energy harvested:', 'zh-CN': '能量采集量：', 'reuse': true },
             { 'en-US': 'Energy spent:', 'zh-CN': '能量消耗量：', 'reuse': true },
             { 'en-US': 'Body parts produced:', 'zh-CN': '身体部件生产数量：', 'reuse': true },
             { 'en-US': 'Body parts lost:', 'zh-CN': '身体部件损失数量：', 'reuse': true },
-            { 'en-US': 'Power processed:', 'zh-CN': '超能处理量：', 'reuse': true },
+            { 'en-US': 'Power processed:', 'zh-CN': 'Power 处理量：', 'reuse': true },
             // 未选择房间时
             { 'en-US': 'Welcome to the', 'zh-CN': '欢迎来到 ', 'reuse': true },
             { 'en-US': 'screeps world', 'zh-CN': 'SCREEPS 世界', 'reuse': true },
@@ -3575,7 +4557,7 @@
             },
             {
                 'selector': 'a.__shards',
-                'zh-CN': (el) => el.setAttribute('title', '切换镜面'),
+                'zh-CN': (el) => el.setAttribute('title', '切换 Shard'),
                 'reuse': true
             }
         ]
